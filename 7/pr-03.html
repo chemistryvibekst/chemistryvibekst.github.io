@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практическая работа №3 — Взаимодействие карбонатов с разбавленными кислотами</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#E6EEFA;
+    --bg-panel:#FFFFFF;
+    --bg-raised:#F2F7FE;
+    --ink:#15303A;
+    --ink-soft:#4E6870;
+    --ink-faint:#7C9199;
+    --line:#C5D5EC;
+    --line-soft:#D8E4F5;
+    --water:#2E7BD6;
+    --water-deep:#1F5FAE;
+    --flame:#E8752A;
+    --flame-core:#FFD166;
+    --salt:#F8F6EF;
+    --sand:#B4885A;
+    --accent:#2563EB;
+    --accent-deep:#1D4ED8;
+    --danger:#C1443B;
+    --warn:#B8862E;
+    --shadow: 0 10px 30px -14px rgba(21,48,58,.35);
+    --radius-glass: 10px;
+    --font-head: "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+    --font-body: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-data: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E1A1C;
+      --bg-panel:#152427;
+      --bg-raised:#1B2D30;
+      --ink:#E7EFED;
+      --ink-soft:#AEC3C1;
+      --ink-faint:#7E9694;
+      --line:#294345;
+      --line-soft:#20393B;
+      --salt:#3A4a45;
+      --shadow: 0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E1A1C;
+    --bg-panel:#152427;
+    --bg-raised:#1B2D30;
+    --ink:#E7EFED;
+    --ink-soft:#AEC3C1;
+    --ink-faint:#7E9694;
+    --line:#294345;
+    --line-soft:#20393B;
+    --salt:#3A4a45;
+    --shadow: 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;}
+  html{
+    font-size: clamp(15px, 0.85rem + 0.35vw, 18px);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,h2,h3{font-family:var(--font-head); font-weight:700; margin:0 0 .5em; color:var(--ink);}
+  p{margin:0 0 1em;}
+  button{font-family:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,32px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 400px at 15% -10%, rgba(37,99,235,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg-panel),var(--bg));
+    border-bottom:1px solid var(--line);
+    padding: clamp(28px,5vw,54px) 0 clamp(20px,4vw,34px);
+  }
+  .eyebrow-row{display:flex;align-items:center;gap:.6em;color:var(--accent-deep);font-size:.85rem;margin-bottom:.6em;}
+  .eyebrow-row .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;}
+  .hero h1{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.5rem); letter-spacing:.2px;}
+  .hero .subtitle{font-size:clamp(1.05rem,1rem + .4vw,1.35rem); color:var(--ink-soft); font-family:var(--font-head); font-style:italic; margin-bottom:1em;}
+  .hero-flex{display:flex; gap:clamp(20px,4vw,48px); align-items:center; flex-wrap:wrap;}
+  .hero-copy{flex:1 1 380px; min-width:260px;}
+  .hero-copy p{color:var(--ink-soft); max-width:60ch;}
+  .hero-glass{flex:0 0 auto; width:150px; height:150px; margin-inline:auto;}
+  .hero-glass svg{width:100%;height:100%;display:block;}
+  .hero-actions{display:flex; gap:.6em; flex-wrap:wrap; margin-top:1em;}
+  .btn{
+    appearance:none; border:1px solid var(--line); background:var(--bg-panel); color:var(--ink);
+    padding:.72em 1.15em; border-radius:9px; font-size:.95rem; font-weight:600; cursor:pointer;
+    min-height:46px; display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    touch-action: manipulation;
+  }
+  .btn:hover{border-color:var(--accent); box-shadow:var(--shadow);}
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .btn.primary{background:var(--accent); border-color:var(--accent-deep); color:#fff;}
+  .btn.primary:hover{background:var(--accent-deep);}
+  .btn.ghost{background:transparent;}
+  .btn.small{padding:.5em .85em; font-size:.85rem; min-height:38px;}
+  .btn[disabled]{opacity:.4; cursor:not-allowed; box-shadow:none;}
+  .btn.danger{color:var(--danger); border-color:var(--danger);}
+
+  /* ---------- APP SHELL ---------- */
+  .shell{display:flex; align-items:flex-start; gap:clamp(16px,3vw,28px); padding:clamp(18px,3vw,28px) 0 60px;}
+  nav.rail{
+    flex:0 0 250px; position:sticky; top:calc(env(safe-area-inset-top,0px) + 14px);
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:10px;
+    max-height:calc(100vh - 40px); overflow:auto;
+  }
+  .rail-title{font-size:.72rem; letter-spacing:.06em; color:var(--ink-faint); padding:.5em .6em .3em;}
+  .rail button{
+    width:100%; text-align:left; background:transparent; border:none; border-radius:9px;
+    padding:.65em .7em; margin:1px 0; display:flex; align-items:center; gap:.6em; cursor:pointer;
+    color:var(--ink-soft); font-size:.9rem; min-height:44px;
+  }
+  .rail button .num{
+    flex:none; width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:.75rem; font-family:var(--font-data);
+    color:var(--ink-faint);
+  }
+  .rail button.active{background:var(--bg-raised); color:var(--ink); font-weight:700;}
+  .rail button.active .num{border-color:var(--accent); color:var(--accent-deep); background:rgba(37,99,235,.1);}
+  .rail button.done .num{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .rail button.locked{opacity:.45; cursor:not-allowed;}
+  .rail button:focus-visible{outline:2px solid var(--accent);}
+
+  main.stage{flex:1 1 auto; min-width:0;}
+  .panel{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:16px;
+    padding:clamp(18px,3.5vw,34px); box-shadow: var(--shadow);
+  }
+  .panel + .panel{margin-top:16px;}
+  .step-kicker{display:flex; align-items:center; gap:.6em; color:var(--ink-faint); font-size:.82rem; margin-bottom:.5em;}
+  .step-kicker .step-index{font-family:var(--font-data); color:var(--accent-deep); font-weight:700;}
+  .lead{color:var(--ink-soft); max-width:68ch;}
+  .callout{
+    background:var(--bg-raised); border:1px solid var(--line-soft); border-left:4px solid var(--accent);
+    border-radius:10px; padding:.9em 1.1em; margin:1em 0; font-size:.92rem;
+  }
+  .callout.warn{border-left-color:var(--warn);}
+  .callout.danger{border-left-color:var(--danger);}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr;}}
+
+  textarea, input[type=text]{
+    width:100%; font-family:var(--font-body); font-size:.95rem; padding:.8em .9em;
+    border:1px solid var(--line); border-radius:10px; background:var(--bg-raised); color:var(--ink);
+    resize:vertical;
+  }
+  textarea:focus, input:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  label.field-label{display:block; font-weight:700; font-size:.85rem; margin-bottom:.4em; color:var(--ink-soft);}
+
+  /* ---------- checklist / quiz ---------- */
+  ul.safety-list{list-style:none; margin:0 0 1em; padding:0; display:flex; flex-direction:column; gap:8px;}
+  ul.safety-list li{
+    display:flex; align-items:flex-start; gap:.7em; background:var(--bg-raised); border:1px solid var(--line-soft);
+    border-radius:10px; padding:.7em .9em; cursor:pointer;
+  }
+  ul.safety-list input{margin-top:.25em; flex:none; width:18px; height:18px; accent-color:var(--accent);}
+  .quiz-options{display:flex; flex-direction:column; gap:8px; margin:.8em 0;}
+  .quiz-options button{
+    text-align:left; background:var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding:.7em .9em; cursor:pointer; font-size:.92rem; color:var(--ink);
+  }
+  .quiz-options button.correct{border-color:var(--accent); background:rgba(37,99,235,.12);}
+  .quiz-options button.wrong{border-color:var(--danger); background:rgba(193,68,59,.1);}
+  .quiz-options button[disabled]{cursor:default;}
+
+  /* ---------- equipment grid ---------- */
+  .equip-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin-top:1em;}
+  .equip-card{
+    background:var(--bg-raised); border:1px solid var(--line-soft); border-radius:12px; padding:10px;
+    text-align:center; cursor:pointer; transition: border-color .15s, transform .15s;
+  }
+  .equip-card:hover{border-color:var(--accent); transform:translateY(-2px);}
+  .equip-card svg{width:56px;height:56px;}
+  .equip-card .name{font-size:.78rem; font-weight:600; margin-top:.4em; color:var(--ink);}
+  .equip-detail{
+    margin-top:1em; background:var(--bg-raised); border:1px dashed var(--line); border-radius:10px;
+    padding:.9em 1.1em; font-size:.9rem; min-height:2.4em; color:var(--ink-soft);
+  }
+
+  /* ---------- procedure ---------- */
+  ol.procedure{padding-left:1.3em; display:flex; flex-direction:column; gap:.7em;}
+  ol.procedure li::marker{font-family:var(--font-data); color:var(--accent-deep); font-weight:700;}
+  ol.procedure b{color:var(--ink);}
+
+  /* ---------- experiment stage ---------- */
+  .exp-layout{display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start;}
+  .exp-stage-wrap{flex:1 1 320px; min-width:280px;}
+  .exp-controls{flex:1 1 280px; min-width:260px;}
+  .stage{
+    position:relative; background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(37,99,235,.08), transparent 70%),
+      linear-gradient(180deg, var(--bg-raised), var(--bg-panel));
+    border:1px solid var(--line); border-radius:14px; min-height:320px; overflow:hidden;
+    display:flex; align-items:flex-end; justify-content:center; padding:20px 20px 26px;
+    perspective:900px;
+  }
+  .bench{position:absolute; left:0; right:0; bottom:0; height:18px; background:
+    linear-gradient(180deg, var(--line-soft), var(--line)); box-shadow:0 -1px 0 rgba(0,0,0,.05) inset;}
+  .action-list{display:flex; flex-direction:column; gap:10px; margin:1em 0;}
+  .action-list .btn{justify-content:flex-start;}
+  .obs-box{
+    background:var(--bg-raised); border:1px solid var(--line-soft); border-radius:10px; padding:.9em 1em;
+    font-size:.9rem; color:var(--ink-soft); min-height:3em;
+  }
+  .obs-box strong{color:var(--ink);}
+  .exp-status{font-size:.8rem; color:var(--ink-faint); margin-top:.6em;}
+
+  /* ---------- drag & drop workbench (exp1) ---------- */
+  .workbench{display:flex; flex-wrap:wrap; gap:12px; margin:1em 0; justify-content:center;}
+  .work-item{
+    width:104px; padding:10px 8px 8px; background:var(--bg-panel); border:1px solid var(--line);
+    border-radius:12px; text-align:center; cursor:grab; user-select:none; touch-action:none;
+    box-shadow:0 4px 10px -6px rgba(21,48,58,.4), 0 1px 0 rgba(255,255,255,.4) inset;
+    transition: box-shadow .15s, transform .15s, opacity .3s;
+    -webkit-user-drag:none;
+  }
+  .work-item:hover{transform:translateY(-3px); box-shadow:0 10px 18px -8px rgba(21,48,58,.45);}
+  .work-item.used{opacity:.32; cursor:default; pointer-events:none; filter:grayscale(.4);}
+  .work-item.dragging-ghost{position:fixed; z-index:999; pointer-events:none; opacity:.92; cursor:grabbing;
+    box-shadow:0 18px 30px -10px rgba(0,0,0,.4); transform:scale(1.06) rotate(-2deg);}
+  .work-item .wi-icon{width:52px;height:52px;margin:0 auto;}
+  .work-item .wi-icon svg{width:100%;height:100%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.15));}
+  .work-item .wi-label{font-size:.72rem; font-weight:600; margin-top:.35em; color:var(--ink-soft); line-height:1.25;}
+  .dropzone{position:relative; transition: outline-color .2s, background .2s;}
+  .dropzone.hover-ok{outline:3px dashed var(--accent); outline-offset:6px; background:rgba(37,99,235,.06); border-radius:16px;}
+  .placeholder-slot{
+    width:150px; height:170px; border:2.5px dashed var(--line); border-radius:14px;
+    display:flex; align-items:center; justify-content:center; text-align:center; color:var(--ink-faint);
+    font-size:.82rem; padding:10px; transform: rotateX(6deg); transform-style:preserve-3d;
+  }
+  .drag-hint{font-size:.78rem; color:var(--ink-faint); text-align:center; margin-top:.5em; min-height:1.4em;}
+
+  /* --- beaker (exp1) — volumetric glass look --- */
+  .beaker-3d{ transform: perspective(700px) rotateX(5deg); transform-style:preserve-3d;
+    filter: drop-shadow(0 14px 14px rgba(21,48,58,.25)); }
+  .beaker{position:relative; width:150px; height:190px;
+    border:4px solid var(--ink); border-top:none; border-radius:0 0 20px 20px;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.05) 18%, rgba(255,255,255,0) 45%, rgba(255,255,255,.12) 100%),
+      rgba(255,255,255,.05);
+    overflow:hidden; box-shadow: inset -8px 0 14px -6px rgba(0,0,0,.12), inset 6px 0 10px -6px rgba(255,255,255,.5);}
+  .beaker .rim{position:absolute; top:-4px; left:-8px; right:-8px; height:9px; background:
+    linear-gradient(180deg, var(--ink), var(--ink) 55%, transparent 55%);
+    border-radius:50%/8px;}
+  .beaker .rim::after{content:""; position:absolute; inset:1.5px 3px auto 3px; height:4px; border-radius:50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), transparent);}
+  .liquid1{position:absolute; left:0; right:0; bottom:0; height:0%;
+    background:linear-gradient(180deg, rgba(56,140,224,.5), rgba(31,95,174,.78));
+    box-shadow: inset 0 6px 10px -4px rgba(255,255,255,.35);
+    transition: height 1.1s cubic-bezier(.4,0,.2,1); }
+  .liquid1::before{content:""; position:absolute; left:0; right:0; top:0; height:6px;
+    background:linear-gradient(180deg, rgba(255,255,255,.55), transparent); border-radius:50%/3px;}
+  .liquid1.cloudy::after{content:""; position:absolute; inset:0; background:rgba(255,255,255,.16);}
+  .grain{position:absolute; width:6px; height:6px; border-radius:50%; transition: opacity 1.4s ease, transform 1.4s ease;}
+  .grain.salt{background:radial-gradient(circle at 35% 30%, #fff, #dfe6e4); box-shadow:0 0 0 1px rgba(0,0,0,.06);}
+  .grain.sand{background:radial-gradient(circle at 35% 30%, #d3a670, var(--sand)); box-shadow:0 1px 1px rgba(0,0,0,.15);}
+  .grain.dissolved{opacity:0; transform:translateY(-14px) scale(.4);}
+  .grain.floating{animation: floatSand 3.4s ease-in-out infinite;}
+  .grain.floating:nth-child(3n){animation-duration:4.1s;}
+  .grain.floating:nth-child(3n+1){animation-duration:2.7s; animation-delay:.4s;}
+  @keyframes floatSand{
+    0%{transform:translate(0,0);} 25%{transform:translate(3px,-6px);} 50%{transform:translate(-2px,-2px);}
+    75%{transform:translate(4px,-9px);} 100%{transform:translate(0,0);}
+  }
+  .rod{position:absolute; width:6px; height:150px; background:linear-gradient(90deg,#dce7e5,#f3f7f6 40%,#aebfbd); border-radius:4px;
+    top:-30px; left:50%; transform-origin:top center; transform:translateX(-50%) rotate(0deg); opacity:0; transition:opacity .3s;
+    box-shadow:1px 0 2px rgba(0,0,0,.15);}
+  .rod.show{opacity:1;}
+  .rod.stirring{animation: stirwig 0.5s ease-in-out infinite;}
+  @keyframes stirwig{ 0%,100%{transform:translateX(-50%) rotate(-9deg);} 50%{transform:translateX(-50%) rotate(9deg);} }
+
+  /* --- funnel/flask (exp2) --- */
+  .filt-stage{display:flex; flex-direction:column; align-items:center; gap:0;}
+  .funnel{position:relative; width:150px; height:100px;}
+  .funnel svg{position:absolute; inset:0; width:100%; height:100%;}
+  .filterpaper{position:absolute; left:50%; top:6px; width:0; height:0;
+    border-left:44px solid transparent; border-right:44px solid transparent; border-top:64px solid var(--salt);
+    transform:translateX(-50%); opacity:0; transition:opacity .5s; filter: drop-shadow(0 2px 2px rgba(0,0,0,.08));}
+  .filterpaper.show{opacity:.95;}
+  .sediment{position:absolute; left:50%; bottom:14px; width:0; height:0; transform:translateX(-50%);
+    border-left:0 solid transparent; border-right:0 solid transparent; border-top:0 solid var(--sand);
+    transition: border-width .8s ease; opacity:.9;}
+  .drop{position:absolute; left:50%; top:96px; width:6px; height:9px; background:var(--water); border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform:translateX(-50%); opacity:0;}
+  .drop.anim{animation: dropfall 0.9s linear infinite;}
+  @keyframes dropfall{0%{opacity:0; top:96px;} 15%{opacity:1;} 90%{opacity:1;} 100%{opacity:0; top:150px;}}
+  .flask{position:relative; width:130px; height:130px; margin-top:-4px;}
+  .flask svg{width:100%;height:100%;}
+  .liquid2{position:absolute; left:38px; right:38px; bottom:18px; height:0%; background:linear-gradient(180deg, rgba(46,123,214,.35), rgba(31,95,174,.55));
+    border-radius:0 0 40px 40px; transition: height 1.4s ease;}
+
+  /* --- evaporation (exp3) --- */
+  .evap-stage{display:flex; flex-direction:column; align-items:center;}
+  .dish{position:relative; width:170px; height:46px; border:4px solid var(--ink); border-radius:0 0 60px 60px / 0 0 46px 46px;
+    border-top:none; overflow:hidden; background:rgba(255,255,255,.04);}
+  .liquid3{position:absolute; left:0; right:0; bottom:0; height:0%; background:linear-gradient(180deg, rgba(46,123,214,.45), rgba(31,95,174,.65));
+    transition: height 5.5s linear;}
+  .crystals{position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease .3s;
+    background-image: radial-gradient(circle, #fff 1.2px, transparent 1.3px);
+    background-size: 9px 9px; background-position: 0 0, 4px 4px;}
+  .crystals.show{opacity:1;}
+  .gauze{width:150px; height:8px; background:repeating-linear-gradient(90deg,#8a9a97 0 3px, transparent 3px 6px); margin-top:2px; border-radius:2px;}
+  .tripod{width:2px; height:22px; background:var(--ink-faint); margin:0 auto;}
+  .tripod-row{display:flex; justify-content:space-between; width:120px; margin:0 auto;}
+  .lamp{position:relative; width:46px; height:44px; margin-top:2px;}
+  .lamp .body{position:absolute; bottom:0; left:6px; width:34px; height:26px; background:var(--ink-faint); border-radius:6px 6px 3px 3px;}
+  .lamp .wick{position:absolute; bottom:24px; left:21px; width:4px; height:8px; background:#2c2420; border-radius:2px;}
+  .flame{position:absolute; bottom:30px; left:14px; width:18px; height:26px; opacity:0; transform:scale(.6); transition:opacity .3s, transform .3s;}
+  .flame.on{opacity:1; transform:scale(1); animation: flick 0.4s ease-in-out infinite alternate;}
+  .flame::before{content:""; position:absolute; inset:0; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 50% 70%, var(--flame-core), var(--flame) 70%, transparent 100%);}
+  @keyframes flick{from{transform:scale(1) rotate(-2deg);} to{transform:scale(1.08) rotate(2deg);}}
+  .steam{position:absolute; width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.7); opacity:0; top:-4px;}
+  .steam.rise{animation: steamrise 2.2s ease-in infinite;}
+  @keyframes steamrise{0%{opacity:0; transform:translateY(0) scale(.6);} 20%{opacity:.8;} 100%{opacity:0; transform:translateY(-46px) scale(1.6);}}
+
+  /* ---------- tables ---------- */
+  table.data{width:100%; border-collapse:collapse; margin:1em 0; font-size:.88rem;}
+  table.data th, table.data td{border:1px solid var(--line); padding:.6em .7em; text-align:left; vertical-align:top;}
+  table.data th{background:var(--bg-raised); font-family:var(--font-data); font-size:.78rem; letter-spacing:.02em; color:var(--ink-soft);}
+  table.data td input, table.data td textarea{background:transparent; border:none; padding:.2em; font-size:.88rem; width:100%;}
+  table.data td input:focus, table.data td textarea:focus{outline:1px solid var(--accent); border-radius:4px;}
+  .table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+
+  /* ---------- footer progress ---------- */
+  .progress-bar-wrap{position:sticky; bottom:0; z-index:5; background:var(--bg-panel); border-top:1px solid var(--line);
+    padding: 10px clamp(14px,3vw,32px) calc(10px + env(safe-area-inset-bottom,0px));}
+  .progress-inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; gap:14px;}
+  .progress-track{flex:1 1 auto; height:8px; background:var(--line-soft); border-radius:6px; overflow:hidden;}
+  .progress-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-deep)); width:0%; transition:width .5s ease;}
+  .progress-text{font-size:.78rem; color:var(--ink-faint); white-space:nowrap; font-family:var(--font-data);}
+
+  .step-nav-btns{display:flex; justify-content:space-between; gap:10px; margin-top:1.6em; flex-wrap:wrap;}
+
+  .stage3d{padding:0; display:block; height:clamp(340px,62vh,470px); min-height:340px; perspective:none; touch-action:none;}
+  .stage3d canvas{position:absolute; inset:0; display:block; width:100%; height:100%; touch-action:none;}
+  .stage3d-hint{position:absolute; left:10px; bottom:8px; font-size:.72rem; color:var(--ink-faint);
+    background:rgba(255,255,255,.55); backdrop-filter:blur(2px); padding:.2em .55em; border-radius:6px; pointer-events:none;}
+  :root[data-theme="dark"] .stage3d-hint{background:rgba(0,0,0,.35);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .stage3d-hint{background:rgba(0,0,0,.35);} }
+  @media (max-width:900px){
+    .shell{flex-direction:column;}
+    nav.rail{
+      position:sticky; top:env(safe-area-inset-top,0px); width:100%; max-height:none;
+      display:flex; overflow-x:auto; gap:4px; padding:8px; align-items:center;
+    }
+    .rail-title{display:none;}
+    .rail button{width:auto; flex:none; white-space:nowrap; padding:.5em .8em;}
+  }
+  @media (min-width:1500px){
+    .wrap{max-width:1360px;}
+  }
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap;}
+  .theme-toggle{position:fixed; top:calc(env(safe-area-inset-top,0px) + 10px); right:14px; z-index:20;}
+
+  .hud4{position:absolute; left:10px; top:10px; z-index:3; display:flex; gap:12px; padding:8px 12px; border-radius:12px; background:rgba(255,255,255,.88); color:#15303A; box-shadow:0 4px 14px -6px rgba(0,0,0,.35); font-family:var(--font-data); pointer-events:none;}
+  .hud4 div{display:flex; flex-direction:column; line-height:1.15;}
+  .hud4 span{font-size:.68rem; opacity:.7; text-transform:uppercase; letter-spacing:.04em;}
+  .hud4 b{font-size:1.15rem;}
+  .live4{margin-top:.8em;}
+  .live4-t{font-size:.9rem; color:var(--ink-soft); margin-bottom:6px;}
+  .chips4{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip4{padding:3px 9px; border-radius:99px; border:1px solid var(--line); background:var(--bg-raised); font-size:.82rem;}
+  .graph4{margin-top:.8em; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--bg-panel);}
+  .graph4 canvas{display:block; width:100%; height:auto; touch-action:manipulation;}
+  .sw4{display:inline-block; width:.95em; height:.95em; border-radius:50%; border:1px solid var(--ink-faint); vertical-align:-1px; margin-right:5px;}
+.exp-stage-wrap{flex:2.1 1 460px;} .exp-controls{flex:1 1 270px; min-width:250px;} .stage3d{height:clamp(440px,78vh,640px);} .liqlab{position:absolute; right:10px; top:10px; z-index:3; display:flex; align-items:center; gap:8px; padding:7px 12px; border-radius:12px; background:rgba(255,255,255,.92); color:#15303A; font-size:.85rem; box-shadow:0 4px 14px -6px rgba(0,0,0,.4);} .liqlab i{display:inline-block; width:22px; height:22px; border-radius:50%; border:2px solid #15303A33;}</style>
+</head>
+<body>
+<noscript><p style="padding:1em;font-family:sans-serif;">Для работы виртуальной лаборатории включите JavaScript в браузере.</p></noscript>
+
+<button class="btn small ghost theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая/тёмная тема">🌓</button>
+
+<header class="hero">
+  <div class="wrap hero-flex">
+    <div class="hero-copy">
+      <div class="eyebrow-row"><span class="dot"></span> Виртуальная лаборатория · Химия</div>
+      <h1>Практическая работа №3</h1>
+      <div class="subtitle">Взаимодействие карбонатов с разбавленными кислотами</div>
+      <p>Интерактивный тренажёр повторяет реальный ход работы: получение углекислого газа из мрамора и кислоты и качественные реакции на углекислый газ — с оборудованием, звуком и таблицами для наблюдений. Работает офлайн, на компьютере, ноутбуке, телефоне и интерактивной панели.</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="startBtn">Начать работу</button>
+        <button class="btn ghost" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </div>
+    <div class="hero-glass" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="10" y="40" width="22" height="40" rx="9" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M11 62h20v10a9 9 0 0 1-20 0z" fill="#dfeaf0"/><path d="M21 40V22h50v14" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="62" y="34" width="26" height="40" rx="5" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="64" y="62" font-size="16" font-weight="700" fill="var(--accent)" font-family="sans-serif">CO₂</text><rect x="4" y="86" width="92" height="6" rx="2" fill="var(--ink-soft)"/></svg></div>
+  </div>
+</header>
+
+<div class="wrap shell">
+  <nav class="rail" id="rail" aria-label="Этапы работы">
+    <div class="rail-title">Этапы работы</div>
+    <!-- buttons injected by JS -->
+  </nav>
+
+  <main class="stage" id="stage"></main>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="wrap progress-inner">
+    <span class="progress-text" id="progressText">0 / 10</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ persistence (per-viewer convenience only) ============ */
+const STORAGE_KEY = "pr3_carbonates_progress_v1";
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ /* storage unavailable, ignore */ }
+  return null;
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }catch(e){ /* ignore */ }
+}
+
+/* ============ audio (fully synthesized, no files, fully portable) ============ */
+let actx = null;
+function ac(){
+  if(!actx){
+    try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx = null; }
+  }
+  if(actx && actx.state === 'suspended' && typeof actx.resume === 'function'){ try{ actx.resume(); }catch(e){} }
+  return actx;
+}
+function noiseBuffer(ctx, dur){
+  const buf = ctx.createBuffer(1, Math.max(1, ctx.sampleRate*dur), ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1);
+  return buf;
+}
+function playPour(){
+  const c = ac(); if(!c) return;
+  const src = c.createBufferSource(); src.buffer = noiseBuffer(c, 0.7);
+  const filt = c.createBiquadFilter(); filt.type="bandpass"; filt.frequency.setValueAtTime(1800,c.currentTime);
+  filt.frequency.linearRampToValueAtTime(500, c.currentTime+0.7);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime);
+  g.gain.linearRampToValueAtTime(0.25, c.currentTime+0.08);
+  g.gain.linearRampToValueAtTime(0.0001, c.currentTime+0.7);
+  src.connect(filt); filt.connect(g); g.connect(c.destination);
+  src.start(); src.stop(c.currentTime+0.72);
+}
+function playStir(duration){
+  const c = ac(); if(!c) return; duration = duration || 1.4;
+  const steps = Math.floor(duration/0.18);
+  for(let i=0;i<steps;i++){
+    const t = c.currentTime + i*0.18;
+    const o = c.createOscillator(); o.type="sine";
+    o.frequency.value = 600 + Math.random()*500;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(0.07, t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.11);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t+0.12);
+  }
+}
+let flameNode = null;
+function startFlameHiss(){
+  const c = ac(); if(!c || flameNode) return;
+  const src = c.createBufferSource(); src.buffer = noiseBuffer(c, 2); src.loop = true;
+  const filt = c.createBiquadFilter(); filt.type="highpass"; filt.frequency.value=2200;
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001,c.currentTime);
+  g.gain.linearRampToValueAtTime(0.035, c.currentTime+0.4);
+  src.connect(filt); filt.connect(g); g.connect(c.destination);
+  src.start();
+  flameNode = {src:src, gain:g};
+}
+function stopFlameHiss(){
+  if(!flameNode) return;
+  const c = ac();
+  try{
+    flameNode.gain.gain.linearRampToValueAtTime(0.0001, c.currentTime+0.3);
+    flameNode.src.stop(c.currentTime+0.35);
+  }catch(e){}
+  flameNode = null;
+}
+function playSizzlePulse(){
+  const c = ac(); if(!c) return;
+  const src = c.createBufferSource(); src.buffer = noiseBuffer(c, 0.25);
+  const filt = c.createBiquadFilter(); filt.type="bandpass"; filt.frequency.value = 3000+Math.random()*1500;
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001,c.currentTime);
+  g.gain.linearRampToValueAtTime(0.08, c.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+0.22);
+  src.connect(filt); filt.connect(g); g.connect(c.destination);
+  src.start(); src.stop(c.currentTime+0.25);
+}
+function playClick(){
+  const c = ac(); if(!c) return;
+  const o = c.createOscillator(); o.type="triangle"; o.frequency.value=520;
+  const g = c.createGain(); g.gain.setValueAtTime(0.001,c.currentTime);
+  g.gain.linearRampToValueAtTime(0.12, c.currentTime+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+0.14);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.15);
+}
+function playSuccess(){
+  const c = ac(); if(!c) return;
+  [523.25,659.25,783.99].forEach((f,i)=>{
+    const t = c.currentTime + i*0.11;
+    const o = c.createOscillator(); o.type="sine"; o.frequency.value=f;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(0.14, t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.32);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+0.34);
+  });
+}
+function playError(){
+  const c = ac(); if(!c) return;
+  const o = c.createOscillator(); o.type="square"; o.frequency.value=140;
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001,c.currentTime);
+  g.gain.linearRampToValueAtTime(0.09, c.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime+0.35);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+0.36);
+}
+
+/* ============ state ============ */
+const STEP_DEFS = [{"id": "goal", "label": "Тема и цель"}, {"id": "hypothesis", "label": "Гипотеза"}, {"id": "safety", "label": "Техника безопасности"}, {"id": "equipment", "label": "Оборудование"}, {"id": "procedure", "label": "Ход работы"}, {"id": "exp1", "label": "Опыт 1. Лучинка"}, {"id": "exp2", "label": "Опыт 2. Известковая вода"}, {"id": "exp3", "label": "Опыт 3. NaOH + фенолфталеин"}, {"id": "exp4", "label": "Опыт 4. Вода + лакмус"}, {"id": "tables", "label": "Таблицы анализа"}, {"id": "conclusion", "label": "Вывод"}];
+
+let S = loadState() || {
+  current: 0, completed: {}, hypothesis: "", safetyChecks: [false,false,false,false], safetyQuizAnswered: false, safetyQuizCorrect: false,
+  exp1: {rack:false,marble:false,acid:false,plug:false,recv:false,phase:0,splint:false,done:false},
+  exp2: {rack:false,marble:false,acid:false,plug:false,recv:false,phase:0,done:false},
+  exp3: {rack:false,marble:false,acid:false,plug:false,recv:false,phase:0,done:false},
+  exp4: {rack:false,marble:false,acid:false,plug:false,recv:false,phase:0,done:false},
+  table1: new Array(8).fill(""), table2: ["","","","",""], conclusion: "", theme: "auto"
+};
+
+function isUnlocked(idx){ return true; }
+function markComplete(id, silent){
+  if(!S.completed[id]){ S.completed[id] = true; if(!silent) playSuccess(); }
+  saveState(); renderRail(); renderProgress();
+}
+function goTo(idx){
+  if(idx<0||idx>=STEP_DEFS.length) return;
+  if(!isUnlocked(idx)) { playError(); return; }
+  S.current = idx; saveState();
+  renderRail(); renderProgress(); renderStage();
+  const stageEl = document.getElementById('stage');
+  if(stageEl && typeof stageEl.scrollIntoView === "function"){ stageEl.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+
+/* ============ rail + progress ============ */
+function renderRail(){
+  const rail = document.getElementById('rail');
+  rail.querySelectorAll('button').forEach(b=>b.remove());
+  STEP_DEFS.forEach((s,i)=>{
+    const b = document.createElement('button');
+    const unlocked = isUnlocked(i);
+    b.className = (i===S.current?"active ":"") + (S.completed[s.id]?"done ":"") + (!unlocked?"locked ":"");
+    b.innerHTML = '<span class="num">'+(S.completed[s.id]?'✓':(i+1))+'</span><span>'+s.label+'</span>';
+    b.setAttribute('aria-current', i===S.current ? 'step' : 'false');
+    b.disabled = !unlocked;
+    b.addEventListener('click', ()=>goTo(i));
+    rail.appendChild(b);
+  });
+}
+function renderProgress(){
+  const total = STEP_DEFS.length;
+  const done = STEP_DEFS.filter(s=>S.completed[s.id]).length;
+  document.getElementById('progressFill').style.width = (done/total*100)+"%";
+  document.getElementById('progressText').textContent = done+" / "+total+" этапов";
+}
+
+/* ============ helpers ============ */
+function el(html){ const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+
+/* Shown when WebGL is unavailable: the work must never dead-end, so the student can still continue. */
+function webglFallback(dz, p, id, nextLabel){
+  dz.innerHTML = '<div style="padding:2em;text-align:center;color:var(--ink-soft);line-height:1.5;">'+
+    '<b>3D-сцену не удалось запустить на этом устройстве.</b><br>'+
+    'Попробуйте открыть файл в другом браузере (Chrome, Edge, Firefox, Safari). '+
+    'Чтобы не прерывать работу, можно продолжить без 3D-сцены.</div>';
+  p.appendChild(navButtons(null, true, ()=>markComplete(id), nextLabel));
+}
+
+/* Generic pointer-based drag & drop (mouse + touch + pen) with tap-to-select fallback.
+   wb: workbench container holding .work-item nodes with data-item="key"
+   dz: the drop zone element (equipment scene)
+   handleDrop(key): called when an item is dropped/tapped onto dz */
+function wireWorkbench(wb, dz, handleDrop){
+  wb.querySelectorAll('.work-item').forEach(node=>{
+    node.addEventListener('pointerdown', (e)=>{
+      if(node.classList.contains('used')) return;
+      e.preventDefault();
+      const key = node.dataset.item;
+      const rectOrig = node.getBoundingClientRect();
+      const ghost = node.cloneNode(true);
+      ghost.classList.add('dragging-ghost');
+      ghost.style.width = rectOrig.width+"px";
+      document.body.appendChild(ghost);
+      const offX = e.clientX - rectOrig.left, offY = e.clientY - rectOrig.top;
+      node.style.opacity = ".35";
+      function place(x,y){ ghost.style.left=(x-offX)+"px"; ghost.style.top=(y-offY)+"px"; }
+      place(e.clientX, e.clientY);
+      function isOverDrop(x,y){
+        const r = dz.getBoundingClientRect();
+        return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom;
+      }
+      function move(ev){
+        place(ev.clientX, ev.clientY);
+        if(isOverDrop(ev.clientX, ev.clientY)) dz.classList.add('hover-ok'); else dz.classList.remove('hover-ok');
+      }
+      function up(ev){
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        ghost.remove();
+        dz.classList.remove('hover-ok');
+        node.style.opacity = "";
+        if(isOverDrop(ev.clientX, ev.clientY)){ handleDrop(key); }
+      }
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+    });
+    // tap fallback: tap item to select, tap the drop zone to place it — reliable on any touch panel
+    node.addEventListener('click', ()=>{
+      if(node.classList.contains('used')) return;
+      wb.querySelectorAll('.work-item').forEach(n=>n.style.outline = (n===node? '3px solid var(--accent)' : ''));
+      dz._selectedKey = node.dataset.item;
+    });
+  });
+  if(!dz._wiredClick){
+    dz._wiredClick = true;
+    dz.addEventListener('click', ()=>{
+      if(dz._selectedKey){
+        const k = dz._selectedKey; dz._selectedKey = null;
+        wb.querySelectorAll('.work-item').forEach(n=>n.style.outline='');
+        handleDrop(k);
+      }
+    });
+  }
+}
+
+/* ============ L3: compact 3D engine on Canvas 2D (no WebGL, no external libraries) ============ */
+const L3 = (function(){
+  /* ---------- scene graph ---------- */
+  class V3{ constructor(x,y,z){ this.x=x||0; this.y=y||0; this.z=z||0; }
+    set(x,y,z){ this.x=x; this.y=y; this.z=z; return this; }
+    setScalar(s){ this.x=this.y=this.z=s; return this; } }
+  class Col{ constructor(h){ this.set(h||0); }
+    set(h){ h=h|0; this.r=(h>>16)&255; this.g=(h>>8)&255; this.b=h&255; return this; } }
+  class Obj{
+    constructor(){ this.position=new V3(); this.rotation=new V3(); this.scale=new V3(1,1,1);
+      this.children=[]; this.parent=null; this.visible=true; this.userData={}; this.isUnit=false; this.sortBias=0; }
+    add(c){ if(c.parent) c.parent.remove(c); c.parent=this; this.children.push(c); return this; }
+    remove(c){ const i=this.children.indexOf(c); if(i>=0){ this.children.splice(i,1); c.parent=null; } return this; }
+  }
+  class Group extends Obj{}
+  class Scene extends Obj{}
+  class Mesh extends Obj{ constructor(g,m){ super(); this.geometry=g; this.material=m; this.isMesh=true; this.pass=2; this.shell=null; } }
+  class Light extends Obj{ constructor(c,i){ super(); this.color=new Col(c); this.intensity=i||0; this.isLight=true; } }
+  class Sprite extends Obj{ constructor(kind,size){ super(); this.kind=kind; this.size=size||1; this.opacity=1; this.amount=1;
+    this.seed=Math.random()*100; this.isSprite=true; this.pass=5; this.color=new Col(0xffffff); } }
+  class Ring extends Obj{ constructor(r){ super(); this.radius=r||0.3; this.opacity=0.6; this.width=1.2; this.isRing=true; this.pass=3; this.color=new Col(0xffffff); } }
+  class Grid extends Obj{ constructor(size,div,c){ super(); this.size=size; this.div=div; this.col=new Col(c); this.isGrid=true; this.pass=2; } }
+  class Shadow extends Obj{ constructor(r,s,c){ super(); this.radius=r; this.strength=s==null?0.3:s; this.color=new Col(c||0x000000); this.isShadow=true; } }
+
+  /* ---------- materials ---------- */
+  class Mat{ constructor(p){ p=p||{};
+    this.kind=p.kind||'solid';                     // solid | glass | liquid
+    this.color=new Col(p.color!=null?p.color:0xffffff);
+    this.tint=new Col(p.tint!=null?p.tint:(p.color!=null?p.color:0xffffff));
+    this.opacity=p.opacity!=null?p.opacity:1;
+    this.cull=p.cull!=null?p.cull:(this.kind==='solid');
+    this.spec=p.spec||0; this.shine=p.shine||30;
+    this.glow=p.glow||0; this.edge=p.edge!=null?p.edge:1; } }
+
+  /* ---------- geometry: vertices, polygon faces, optional analytic normals and per-face pass tags ---------- */
+  class Geo{ constructor(v,f,fn,fp){ this.v=v; this.f=f; this.fn=fn||null; this.fp=fp||null; } }
+  function lathe(pts,seg,tags){
+    const n=pts.length, v=[], f=[], fn=[], fp=tags?[]:null;
+    for(let k=0;k<n;k++) for(let i=0;i<seg;i++){ const a=i/seg*Math.PI*2; v.push([pts[k][0]*Math.sin(a),pts[k][1],pts[k][0]*Math.cos(a)]); }
+    for(let k=0;k<n-1;k++){
+      const dr=pts[k+1][0]-pts[k][0], dy=pts[k+1][1]-pts[k][1], len=Math.sqrt(dr*dr+dy*dy);
+      if(len<1e-7) continue;
+      const nr=dy/len, ny=-dr/len;
+      for(let i=0;i<seg;i++){ const i2=(i+1)%seg, am=(i+0.5)/seg*Math.PI*2;
+        f.push([k*seg+i,k*seg+i2,(k+1)*seg+i2,(k+1)*seg+i]);
+        fn.push([nr*Math.sin(am),ny,nr*Math.cos(am)]);
+        if(fp) fp.push(tags[k]); }
+    }
+    return new Geo(v,f,fn,fp);
+  }
+  function addCap(g,r,y,seg,up){
+    const base=g.v.length, poly=[];
+    for(let i=0;i<seg;i++){ const a=i/seg*Math.PI*2; g.v.push([r*Math.sin(a),y,r*Math.cos(a)]); poly.push(base+i); }
+    g.f.push(poly); g.fn.push([0,up?1:-1,0]); if(g.fp) g.fp.push(2);
+  }
+  function Cylinder(rt,rb,h,seg,open){ seg=seg||32; const g=lathe([[rb,-h/2],[rt,h/2]],seg);
+    if(!open){ addCap(g,rt,h/2,seg,true); addCap(g,rb,-h/2,seg,false); } return g; }
+  function Disc(r,seg){ seg=seg||40; const v=[], p=[]; for(let i=0;i<seg;i++){ const a=i/seg*Math.PI*2; v.push([r*Math.sin(a),0,r*Math.cos(a)]); p.push(i); } return new Geo(v,[p],[[0,1,0]]); }
+  function Sphere(r,ws,hs){ ws=ws||14; hs=hs||10; const pts=[]; for(let j=0;j<=hs;j++){ const t=Math.PI-j/hs*Math.PI; pts.push([Math.max(1e-4,r*Math.sin(t)),r*Math.cos(t)]); } return lathe(pts,ws); }
+  function Torus(R,tube,rs,ts){
+    const v=[], f=[], fn=[]; rs=rs||6; ts=ts||40;
+    for(let j=0;j<rs;j++){ const b=j/rs*Math.PI*2; for(let i=0;i<ts;i++){ const a=i/ts*Math.PI*2, rr=R+tube*Math.cos(b); v.push([rr*Math.sin(a),tube*Math.sin(b),rr*Math.cos(a)]); } }
+    for(let j=0;j<rs;j++){ const j2=(j+1)%rs, bm=(j+0.5)/rs*Math.PI*2;
+      for(let i=0;i<ts;i++){ const i2=(i+1)%ts, am=(i+0.5)/ts*Math.PI*2;
+        f.push([j*ts+i,j*ts+i2,j2*ts+i2,j2*ts+i]); fn.push([Math.cos(bm)*Math.sin(am),Math.sin(bm),Math.cos(bm)*Math.cos(am)]); } }
+    return new Geo(v,f,fn);
+  }
+  function Box(w,h,d){ const x=w/2,y=h/2,z=d/2;
+    return new Geo([[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]],
+      [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[1,2,6,5],[0,4,7,3]],
+      [[0,0,-1],[0,0,1],[0,-1,0],[0,1,0],[1,0,0],[-1,0,0]]); }
+  function Arc(R,a0,a1,y0,y1,seg){ seg=seg||8; const v=[], f=[], fn=[];
+    for(let i=0;i<=seg;i++){ const a=a0+(a1-a0)*i/seg; v.push([R*Math.sin(a),y0,R*Math.cos(a)]); v.push([R*Math.sin(a),y1,R*Math.cos(a)]); }
+    for(let i=0;i<seg;i++){ const am=a0+(a1-a0)*(i+0.5)/seg; f.push([2*i,2*i+1,2*i+3,2*i+2]); fn.push([Math.sin(am),0,Math.cos(am)]); }
+    return new Geo(v,f,fn); }
+  function orientFaces(v,f){ const fn=[];
+    for(let k=0;k<f.length;k++){ const fc=f[k], m=fc.length; let nx=0,ny=0,nz=0,cx=0,cy=0,cz=0;
+      for(let q=0;q<m;q++){ const A=v[fc[q]], B=v[fc[(q+1)%m]]; cx+=A[0]; cy+=A[1]; cz+=A[2];
+        nx+=(A[1]-B[1])*(A[2]+B[2]); ny+=(A[2]-B[2])*(A[0]+B[0]); nz+=(A[0]-B[0])*(A[1]+B[1]); }
+      const l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1; nx/=l; ny/=l; nz/=l;
+      if(nx*cx+ny*cy+nz*cz<0){ nx=-nx; ny=-ny; nz=-nz; }
+      fn.push([nx,ny,nz]); }
+    return fn; }
+  function Grain(r,seed){
+    let s=((seed||1)*9301+49297)%233280; const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+    const t=(1+Math.sqrt(5))/2, sx=0.75+rnd()*0.5, sy=0.6+rnd()*0.5, sz=0.75+rnd()*0.5;
+    const raw=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+    const v=raw.map(p=>{ const l=Math.sqrt(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]), j=0.8+rnd()*0.4; return [p[0]/l*r*j*sx,p[1]/l*r*j*sy,p[2]/l*r*j*sz]; });
+    const f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+             [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    return new Geo(v,f,orientFaces(v,f)); }
+  function Crystal(s,seed){
+    let q=((seed||1)*7919+104729)%233280; const rnd=()=>{ q=(q*9301+49297)%233280; return q/233280; };
+    const x=s*(0.7+rnd()*0.6)/2, y=s*(0.7+rnd()*0.5)/2, z=s*(0.7+rnd()*0.6)/2;
+    const j=()=> (rnd()-0.5)*s*0.18;
+    const v=[[-x+j(),-y,-z+j()],[x+j(),-y,-z+j()],[x+j(),y,-z+j()],[-x+j(),y,-z+j()],[-x+j(),-y,z+j()],[x+j(),-y,z+j()],[x+j(),y,z+j()],[-x+j(),y,z+j()]];
+    const f=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[1,2,6,5],[0,4,7,3]];
+    return new Geo(v,f,orientFaces(v,f)); }
+
+  /* ---------- math ---------- */
+  // rotation order: Z, then X, then Y (yaw outermost); scale applied first
+  function localM(o){
+    const cx=Math.cos(o.rotation.x), sx=Math.sin(o.rotation.x), cy=Math.cos(o.rotation.y), sy=Math.sin(o.rotation.y), cz=Math.cos(o.rotation.z), sz=Math.sin(o.rotation.z);
+    const S=o.scale;
+    return [ (cy*cz+sy*sx*sz)*S.x, (-cy*sz+sy*sx*cz)*S.y, sy*cx*S.z,
+             cx*sz*S.x, cx*cz*S.y, -sx*S.z,
+             (-sy*cz+cy*sx*sz)*S.x, (sy*sz+cy*sx*cz)*S.y, cy*cx*S.z ]; }
+  function mul3(a,b){
+    return [ a[0]*b[0]+a[1]*b[3]+a[2]*b[6], a[0]*b[1]+a[1]*b[4]+a[2]*b[7], a[0]*b[2]+a[1]*b[5]+a[2]*b[8],
+             a[3]*b[0]+a[4]*b[3]+a[5]*b[6], a[3]*b[1]+a[4]*b[4]+a[5]*b[7], a[3]*b[2]+a[4]*b[5]+a[5]*b[8],
+             a[6]*b[0]+a[7]*b[3]+a[8]*b[6], a[6]*b[1]+a[7]*b[4]+a[8]*b[7], a[6]*b[2]+a[7]*b[5]+a[8]*b[8] ]; }
+  const IDM=[1,0,0,0,1,0,0,0,1];
+  function nrm(x,y,z){ const l=Math.sqrt(x*x+y*y+z*z)||1; return [x/l,y/l,z/l]; }
+  function makeCamera(az,polar,radius,targetY,dpr){
+    const ex=radius*Math.sin(polar)*Math.sin(az), ey=radius*Math.cos(polar)+targetY*0.4, ez=radius*Math.sin(polar)*Math.cos(az);
+    const ty=targetY*0.55; let fx=-ex, fy=ty-ey, fz=-ez; const fl=Math.sqrt(fx*fx+fy*fy+fz*fz); fx/=fl; fy/=fl; fz/=fl;
+    let rx=-fz, ry=0, rz=fx; const rl=Math.sqrt(rx*rx+rz*rz)||1; rx/=rl; rz/=rl;
+    const ux=ry*fz-rz*fy, uy=rz*fx-rx*fz, uz=rx*fy-ry*fx;
+    return {fov:36*Math.PI/180, dpr:dpr||1, eye:[ex,ey,ez], f:[fx,fy,fz], r:[rx,ry,rz], u:[ux,uy,uz]}; }
+
+  /* ---------- lighting ---------- */
+  const KEY=nrm(0.50,0.82,0.45), FILL=nrm(-0.75,0.30,-0.35);
+  const OUT=[0,0,0,0];
+  function shade(mat,nx,ny,nz,ex,ey,ez,px,py,pz,lights){
+    const kd=Math.max(0,nx*KEY[0]+ny*KEY[1]+nz*KEY[2]), fd=Math.max(0,nx*FILL[0]+ny*FILL[1]+nz*FILL[2]);
+    const up=ny*0.5+0.5, facing=Math.min(1,Math.abs(nx*ex+ny*ey+nz*ez));
+    let hx=KEY[0]+ex, hy=KEY[1]+ey, hz=KEY[2]+ez; const hl=Math.sqrt(hx*hx+hy*hy+hz*hz)||1;
+    const nh=Math.max(0,(nx*hx+ny*hy+nz*hz)/hl);
+    let pr=0,pg=0,pb=0;
+    for(let i=0;i<lights.length;i++){ const L=lights[i], dx=L.x-px, dy=L.y-py, dz=L.z-pz, d2=dx*dx+dy*dy+dz*dz+0.05;
+      const lam=Math.max(0,(nx*dx+ny*dy+nz*dz)/Math.sqrt(d2)), att=L.k*lam/(1+1.3*d2); pr+=L.r*att; pg+=L.g*att; pb+=L.b*att; }
+    const kind=mat.kind;
+    if(kind==='glass'){
+      const edge=Math.pow(1-facing,2.2)*mat.edge, sp=kd>0?Math.pow(nh,90):0, t=mat.tint, m=0.30+0.70*Math.min(1,edge*1.4);
+      let a=mat.opacity*(0.07+2.4*edge)+sp*0.75+0.03*kd;
+      OUT[3]=Math.min(0.9,a);
+      OUT[0]=Math.min(255,(232*(1-m)+t.r*m)*(0.9+0.15*kd)+sp*255+pr*90); OUT[1]=Math.min(255,(240*(1-m)+t.g*m)*(0.9+0.15*kd)+sp*255+pg*60); OUT[2]=Math.min(255,(243*(1-m)+t.b*m)*(0.9+0.15*kd)+sp*255+pb*30);
+      return OUT; }
+    if(kind==='liquid'){
+      const edge=Math.pow(1-facing,1.8), refl=0.06+0.55*Math.pow(1-facing,4), sp=kd>0?Math.pow(nh,110)*0.8:0, c=mat.tint;
+      const lit=(0.78+0.26*up)*(0.88+0.18*kd);
+      let a=mat.opacity*(0.72+0.9*edge)+0.3*sp+0.15*refl; OUT[3]=Math.min(0.93,a);
+      OUT[0]=Math.min(255,(c.r*lit)*(1-refl)+255*refl+sp*255+pr*70); OUT[1]=Math.min(255,(c.g*lit)*(1-refl)+255*refl+sp*255+pg*45); OUT[2]=Math.min(255,(c.b*lit)*(1-refl)+255*refl+sp*255+pb*20);
+      return OUT; }
+    const c=mat.color, lit=0.46+0.34*up+0.46*kd+0.12*fd+mat.glow;
+    const sp=(mat.spec>0&&kd>0)?mat.spec*Math.pow(nh,mat.shine)*255:0;
+    OUT[0]=Math.min(255,c.r*(lit+pr*0.55)+sp); OUT[1]=Math.min(255,c.g*(lit+pg*0.4)+sp*0.98); OUT[2]=Math.min(255,c.b*(lit+pb*0.15)+sp*0.95);
+    OUT[3]=mat.opacity; return OUT; }
+
+  /* ---------- sprites: live flame, steam, glow ---------- */
+  function drawFlame(ctx,bx,by,s,t,seed,k){
+    const Hh=0.56*s*k, Wd=0.34*s*(0.55+0.45*k); if(Hh<3) return;
+    const fl=1+0.06*Math.sin(t*0.019+seed)+0.04*Math.sin(t*0.043+seed*2.1)+0.03*Math.sin(t*0.101+seed*0.7);
+    const h=Hh*fl, sw=Wd*0.34*(Math.sin(t*0.0071+seed)+0.5*Math.sin(t*0.0183+seed*1.7)), tipx=bx+sw;
+    ctx.save();
+    /* warm light halo */
+    const hy=by-h*0.45; let g=ctx.createRadialGradient(bx,hy,0,bx,hy,h*1.35);
+    g.addColorStop(0,'rgba(255,170,80,'+(0.30*k).toFixed(3)+')'); g.addColorStop(0.5,'rgba(255,140,60,'+(0.10*k).toFixed(3)+')'); g.addColorStop(1,'rgba(255,120,40,0)');
+    ctx.globalCompositeOperation='lighter'; ctx.fillStyle=g; ctx.beginPath(); ctx.arc(bx,hy,h*1.35,0,6.2832); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    /* teardrop outline: wide round bottom, narrow bent tip */
+    function body(wk,hk,sk,tw){ const w=Wd*wk, hh=h*hk, x2=sw*sk;
+      ctx.beginPath(); ctx.moveTo(bx-w*0.46,by);
+      ctx.bezierCurveTo(bx-w*0.62,by-hh*0.24,bx-w*0.40+x2*0.20,by-hh*0.62,bx+x2*(0.35+tw),by-hh*0.86);
+      ctx.bezierCurveTo(bx+x2*(0.7+tw),by-hh*0.94,bx+x2,by-hh*0.98,bx+x2,by-hh);
+      ctx.bezierCurveTo(bx+x2+w*0.04,by-hh*0.93,bx+w*0.42+x2*0.30,by-hh*0.62,bx+w*0.62,by-hh*0.24);
+      ctx.bezierCurveTo(bx+w*0.60,by-hh*0.06,bx+w*0.30,by+w*0.05,bx,by+w*0.05);
+      ctx.bezierCurveTo(bx-w*0.30,by+w*0.05,bx-w*0.60,by-hh*0.06,bx-w*0.46,by); ctx.closePath(); }
+    function paint(wk,hk,sk,tw,stops,a){ const gr=ctx.createLinearGradient(0,by,0,by-h*hk);
+      for(let i=0;i<stops.length;i++) gr.addColorStop(stops[i][0],'rgba('+stops[i][1]+','+(stops[i][2]*a).toFixed(3)+')');
+      body(wk,hk,sk,tw); ctx.fillStyle=gr; ctx.fill(); }
+    paint(1.35,1.08,1.1,0,[[0,'255,130,50',0.0],[0.15,'255,150,60',0.20],[0.6,'255,130,40',0.20],[1,'255,100,30',0]],k);
+    /* outer mantle: transparent orange-red edge */
+    paint(1.0,1.0,1.0,0,[[0,'255,120,40',0.00],[0.12,'255,140,50',0.55],[0.5,'255,125,35',0.70],[0.85,'240,90,25',0.45],[1,'230,70,20',0]],k);
+    /* middle: bright yellow */
+    paint(0.74,0.84,0.8,0.05,[[0,'255,200,80',0.0],[0.15,'255,215,90',0.80],[0.55,'255,200,70',0.80],[0.95,'255,170,50',0]],k);
+    /* inner core: pale */
+    paint(0.40,0.50,0.5,0.1,[[0,'255,250,215',0.0],[0.18,'255,248,205',0.85],[0.7,'255,230,150',0.45],[1,'255,215,120',0]],k);
+    /* blue base of the flame */
+    g=ctx.createRadialGradient(bx,by-h*0.05,0,bx,by-h*0.05,Wd*0.55);
+    g.addColorStop(0,'rgba(90,140,255,'+(0.75*k).toFixed(3)+')'); g.addColorStop(0.6,'rgba(70,110,230,'+(0.30*k).toFixed(3)+')'); g.addColorStop(1,'rgba(60,100,230,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(bx,by-h*0.07,Wd*0.42,h*0.15,0,0,6.2832); ctx.fill();
+    ctx.restore(); }
+  function drawFlame2(ctx,bx,by,s,t,seed,k,pal){
+    const Hh=0.56*s*k, Wd=0.34*s*(0.55+0.45*k); if(Hh<3) return;
+    const fl=1+0.06*Math.sin(t*0.019+seed)+0.04*Math.sin(t*0.043+seed*2.1)+0.03*Math.sin(t*0.101+seed*0.7);
+    const h=Hh*fl, sw=Wd*0.34*(Math.sin(t*0.0071+seed)+0.5*Math.sin(t*0.0183+seed*1.7)), tipx=bx+sw;
+    ctx.save();
+    /* warm light halo */
+    const hy=by-h*0.45; let g=ctx.createRadialGradient(bx,hy,0,bx,hy,h*1.35);
+    g.addColorStop(0,'rgba('+pal.h+','+(Math.min(1,0.30*k*pal.g)).toFixed(3)+')'); g.addColorStop(0.5,'rgba('+pal.h+','+(Math.min(1,0.10*k*pal.g)).toFixed(3)+')'); g.addColorStop(1,'rgba('+pal.h+',0)');
+    ctx.globalCompositeOperation='lighter'; ctx.fillStyle=g; ctx.beginPath(); ctx.arc(bx,hy,h*1.35,0,6.2832); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    /* teardrop outline: wide round bottom, narrow bent tip */
+    function body(wk,hk,sk,tw){ const w=Wd*wk, hh=h*hk, x2=sw*sk;
+      ctx.beginPath(); ctx.moveTo(bx-w*0.46,by);
+      ctx.bezierCurveTo(bx-w*0.62,by-hh*0.24,bx-w*0.40+x2*0.20,by-hh*0.62,bx+x2*(0.35+tw),by-hh*0.86);
+      ctx.bezierCurveTo(bx+x2*(0.7+tw),by-hh*0.94,bx+x2,by-hh*0.98,bx+x2,by-hh);
+      ctx.bezierCurveTo(bx+x2+w*0.04,by-hh*0.93,bx+w*0.42+x2*0.30,by-hh*0.62,bx+w*0.62,by-hh*0.24);
+      ctx.bezierCurveTo(bx+w*0.60,by-hh*0.06,bx+w*0.30,by+w*0.05,bx,by+w*0.05);
+      ctx.bezierCurveTo(bx-w*0.30,by+w*0.05,bx-w*0.60,by-hh*0.06,bx-w*0.46,by); ctx.closePath(); }
+    function paint(wk,hk,sk,tw,stops,a){ const gr=ctx.createLinearGradient(0,by,0,by-h*hk);
+      for(let i=0;i<stops.length;i++) gr.addColorStop(stops[i][0],'rgba('+stops[i][1]+','+(stops[i][2]*a).toFixed(3)+')');
+      body(wk,hk,sk,tw); ctx.fillStyle=gr; ctx.fill(); }
+    paint(1.35,1.08,1.1,0,[[0,pal.h2,0.0],[0.15,pal.h2,0.20],[0.6,pal.h2,0.20],[1,pal.h2,0]],k);
+    /* outer mantle: transparent orange-red edge */
+    paint(1.0,1.0,1.0,0,[[0,pal.o,0.00],[0.12,pal.o,0.55],[0.5,pal.o,0.70],[0.85,pal.o,0.45],[1,pal.o,0]],k);
+    /* middle: bright yellow */
+    paint(0.74,0.84,0.8,0.05,[[0,pal.m,0.0],[0.15,pal.m,0.80],[0.55,pal.m,0.80],[0.95,pal.m,0]],k);
+    /* inner core: pale */
+    paint(0.40,0.50,0.5,0.1,[[0,pal.c,0.0],[0.18,pal.c,0.85],[0.7,pal.c,0.45],[1,pal.c,0]],k);
+    /* blue base of the flame */
+    g=ctx.createRadialGradient(bx,by-h*0.05,0,bx,by-h*0.05,Wd*0.55);
+    g.addColorStop(0,'rgba('+pal.b+','+(0.75*k).toFixed(3)+')'); g.addColorStop(0.6,'rgba('+pal.b+','+(Math.min(1,0.30*k*pal.g)).toFixed(3)+')'); g.addColorStop(1,'rgba('+pal.b+',0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(bx,by-h*0.07,Wd*0.42,h*0.15,0,0,6.2832); ctx.fill();
+    ctx.restore(); }
+  function drawPuff(ctx,x,y,r,a,tn){
+    const g=ctx.createRadialGradient(x,y,0,x,y,r); const c0=tn?tn.join(','):'244,249,252', c1=tn?tn.join(','):'228,238,246';
+    g.addColorStop(0,'rgba('+c0+','+(a*0.55).toFixed(3)+')'); g.addColorStop(0.55,'rgba('+c1+','+(a*0.28).toFixed(3)+')'); g.addColorStop(1,'rgba('+c1+',0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
+  function drawGlow(ctx,x,y,r,c,a){
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+c.r+','+c.g+','+c.b+','+a.toFixed(3)+')'); g.addColorStop(1,'rgba('+c.r+','+c.g+','+c.b+',0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill(); }
+
+  /* ---------- renderer: units sorted far-to-near, inside a unit: back wall, contents, front wall ---------- */
+  const WX=[],WY=[],WZ=[],PX=[],PY=[],PZ=[],OK=[];
+  function render(ctx,W,H,scene,cam,time){
+    const eye=cam.eye, F=cam.f, Rv=cam.r, Uv=cam.u, dpr=cam.dpr, FOC=(H/2)/Math.tan(cam.fov/2);
+    function proj(x,y,z){ const vx=x-eye[0], vy=y-eye[1], vz=z-eye[2], zc=vx*F[0]+vy*F[1]+vz*F[2];
+      if(zc<0.3) return null; return [W/2+(vx*Rv[0]+vy*Rv[1]+vz*Rv[2])/zc*FOC, H/2-(vx*Uv[0]+vy*Uv[1]+vz*Uv[2])/zc*FOC, zc]; }
+    /* backdrop */
+    const bg=ctx.createLinearGradient(0,0,0,H); const B=scene.bg||['#62767f','#435860','#27363c'];
+    bg.addColorStop(0,B[0]); bg.addColorStop(0.5,B[1]); bg.addColorStop(1,B[2]);
+    ctx.globalCompositeOperation='source-over'; ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    /* walk */
+    const nodes=[], lights=[], shadows=[];
+    (function walk(o,Mp,tp,unit){
+      if(!o.visible) return;
+      const Ml=localM(o), M=mul3(Mp,Ml), pp=o.position;
+      const t=[Mp[0]*pp.x+Mp[1]*pp.y+Mp[2]*pp.z+tp[0], Mp[3]*pp.x+Mp[4]*pp.y+Mp[5]*pp.z+tp[1], Mp[6]*pp.x+Mp[7]*pp.y+Mp[8]*pp.z+tp[2]];
+      let u=unit; const leaf=o.isMesh||o.isSprite||o.isRing||o.isGrid;
+      if(o.isUnit||(!u&&leaf)){ const pr=proj(t[0],t[1],t[2]); u={order:(pr?pr[2]:1e3)-(o.sortBias||0)}; }
+      if(o.isLight){ if(o.intensity>0.02) lights.push({x:t[0],y:t[1],z:t[2],r:o.color.r/255,g:o.color.g/255,b:o.color.b/255,k:o.intensity}); }
+      else if(o.isShadow) shadows.push({o:o,x:t[0],z:t[2]});
+      else if(leaf) nodes.push({o:o,M:M,t:t,u:u?u.order:0});
+      for(let i=0;i<o.children.length;i++) walk(o.children[i],M,t,u);
+    })(scene,IDM,[0,0,0],null);
+    /* bench */
+    (function(){ const R=scene.tableR||4.6, c=proj(0,0,0); if(!c) return; let rx=0, ry=0;
+      for(let i=0;i<48;i++){ const a=i/48*Math.PI*2, p=proj(R*Math.sin(a),0,R*Math.cos(a)); if(!p) return; rx=Math.max(rx,Math.abs(p[0]-c[0])); ry=Math.max(ry,Math.abs(p[1]-c[1])); }
+      ctx.save(); ctx.translate(c[0],c[1]); ctx.scale(1,ry/rx);
+      const g=ctx.createRadialGradient(0,0,0,0,0,rx); const T=scene.benchStops||[[0,'rgba(168,184,189,1)'],[0.5,'rgba(128,145,152,1)'],[0.86,'rgba(92,108,115,0.9)'],[1,'rgba(70,86,92,0)']];
+      for(let i=0;i<T.length;i++) g.addColorStop(T[i][0],T[i][1]);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,rx,0,6.2832); ctx.fill(); ctx.restore(); })();
+    /* soft contact shadows and light pools */
+    for(let s=0;s<shadows.length;s++){ const sh=shadows[s], o=sh.o; if(o.strength<=0.005) continue;
+      const col=o.color, base=o.strength/3;
+      for(let layer=0;layer<3;layer++){ const k=[1,0.72,0.46][layer], r=o.radius*k; ctx.beginPath(); let ok=true;
+        for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, p=proj(sh.x+r*Math.sin(a),0.004,sh.z+r*Math.cos(a)); if(!p){ ok=false; break; } if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); }
+        if(!ok) continue; ctx.closePath(); ctx.fillStyle='rgba('+col.r+','+col.g+','+col.b+','+base.toFixed(3)+')'; ctx.fill(); } }
+    /* collect drawables */
+    const items=[];
+    for(let ni=0;ni<nodes.length;ni++){
+      const nd=nodes[ni], o=nd.o, M=nd.M, t=nd.t, u=nd.u;
+      if(o.isMesh){
+        const g=o.geometry, m=o.material; if(m.opacity<=0.01) continue;
+        if(Math.abs(o.scale.x)<0.01||Math.abs(o.scale.y)<0.01||Math.abs(o.scale.z)<0.01) continue;
+        const V=g.v, n=V.length;
+        for(let i=0;i<n;i++){ const v=V[i], x=M[0]*v[0]+M[1]*v[1]+M[2]*v[2]+t[0], y=M[3]*v[0]+M[4]*v[1]+M[5]*v[2]+t[1], z=M[6]*v[0]+M[7]*v[1]+M[8]*v[2]+t[2];
+          WX[i]=x; WY[i]=y; WZ[i]=z; const pr=proj(x,y,z); if(pr){ OK[i]=1; PX[i]=pr[0]; PY[i]=pr[1]; PZ[i]=pr[2]; } else OK[i]=0; }
+        const shell=o.shell, fpass=g.fp, fnl=g.fn, solidAlpha=(m.kind==='solid'&&m.opacity>=0.99);
+        for(let k=0;k<g.f.length;k++){
+          const fc=g.f[k], q=fc.length; let ok=true, dep=0, cx=0, cy=0, cz=0, nx=0, ny=0, nz=0;
+          for(let a=0;a<q;a++){ const ia=fc[a]; if(!OK[ia]){ ok=false; break; } dep+=PZ[ia]; cx+=WX[ia]; cy+=WY[ia]; cz+=WZ[ia]; }
+          if(!ok) continue; cx/=q; cy/=q; cz/=q; dep/=q;
+          if(fnl){ const l=fnl[k]; nx=M[0]*l[0]+M[1]*l[1]+M[2]*l[2]; ny=M[3]*l[0]+M[4]*l[1]+M[5]*l[2]; nz=M[6]*l[0]+M[7]*l[1]+M[8]*l[2]; }
+          else { for(let a=0;a<q;a++){ const ia=fc[a], ib=fc[(a+1)%q]; nx+=(WY[ia]-WY[ib])*(WZ[ia]+WZ[ib]); ny+=(WZ[ia]-WZ[ib])*(WX[ia]+WX[ib]); nz+=(WX[ia]-WX[ib])*(WY[ia]+WY[ib]); } }
+          const nl=Math.sqrt(nx*nx+ny*ny+nz*nz); if(nl<1e-9) continue; nx/=nl; ny/=nl; nz/=nl;
+          let ex=eye[0]-cx, ey=eye[1]-cy, ez=eye[2]-cz; const el=Math.sqrt(ex*ex+ey*ey+ez*ez)||1; ex/=el; ey/=el; ez/=el;
+          let facing=nx*ex+ny*ey+nz*ez; const back=facing<0;
+          if(back){ if(m.cull) continue; nx=-nx; ny=-ny; nz=-nz; }
+          const pass=fpass?fpass[k]:(shell?(back?shell[0]:shell[1]):o.pass);
+          const c=shade(m,nx,ny,nz,ex,ey,ez,cx,cy,cz,lights);
+          const pts=new Array(q); for(let a=0;a<q;a++){ const ia=fc[a]; pts[a]=[PX[ia],PY[ia]]; }
+          items.push({u:u,pass:pass,d:dep,kind:0,pts:pts,fill:'rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+c[3].toFixed(3)+')',stroke:solidAlpha}); }
+      } else if(o.isSprite){
+        const p=proj(t[0],t[1],t[2]); if(p) items.push({u:u,pass:o.pass,d:p[2],kind:3,o:o,x:p[0],y:p[1],s:FOC/p[2]});
+      } else if(o.isRing){
+        const pts=[]; let ok=true;
+        for(let i=0;i<28;i++){ const a=i/28*Math.PI*2, p=proj(t[0]+o.radius*Math.sin(a),t[1],t[2]+o.radius*Math.cos(a)); if(!p){ ok=false; break; } pts.push([p[0],p[1]]); }
+        const c=proj(t[0],t[1],t[2]); if(ok&&c&&o.opacity>0.01) items.push({u:u,pass:o.pass,d:c[2],kind:2,o:o,pts:pts});
+      } else if(o.isGrid){
+        const h=o.size/2, n=o.div, segs=[];
+        for(let i=0;i<=n;i++){ const q=-h+o.size*i/n; const ends=[[q,0,-h],[q,0,h],[-h,0,q],[h,0,q]].map(p=>proj(M[0]*p[0]+M[1]*p[1]+M[2]*p[2]+t[0],M[3]*p[0]+M[4]*p[1]+M[5]*p[2]+t[1],M[6]*p[0]+M[7]*p[1]+M[8]*p[2]+t[2]));
+          if(ends[0]&&ends[1]) segs.push([ends[0],ends[1]]); if(ends[2]&&ends[3]) segs.push([ends[2],ends[3]]); }
+        const c=proj(t[0],t[1],t[2]); if(c) items.push({u:u,pass:o.pass,d:c[2],kind:1,o:o,segs:segs}); }
+    }
+    items.sort((a,b)=>(b.u-a.u)||(a.pass-b.pass)||(b.d-a.d));
+    ctx.lineJoin='round';
+    for(let i=0;i<items.length;i++){ const it=items[i];
+      if(it.kind===0){ const p=it.pts; ctx.fillStyle=it.fill; ctx.beginPath(); ctx.moveTo(p[0][0],p[0][1]); for(let q=1;q<p.length;q++) ctx.lineTo(p[q][0],p[q][1]); ctx.closePath(); ctx.fill();
+        if(it.stroke){ ctx.strokeStyle=it.fill; ctx.lineWidth=0.9*dpr; ctx.stroke(); } }
+      else if(it.kind===1){ const c=it.o.col; ctx.strokeStyle='rgba('+c.r+','+c.g+','+c.b+',0.95)'; ctx.lineWidth=1.1*dpr; ctx.beginPath();
+        for(let j=0;j<it.segs.length;j++){ const sg=it.segs[j]; ctx.moveTo(sg[0][0],sg[0][1]); ctx.lineTo(sg[1][0],sg[1][1]); } ctx.stroke(); }
+      else if(it.kind===2){ const o=it.o, p=it.pts, c=o.color; ctx.strokeStyle='rgba('+c.r+','+c.g+','+c.b+','+o.opacity.toFixed(3)+')'; ctx.lineWidth=o.width*dpr; ctx.beginPath();
+        ctx.moveTo(p[0][0],p[0][1]); for(let q=1;q<p.length;q++) ctx.lineTo(p[q][0],p[q][1]); ctx.closePath(); ctx.stroke(); }
+      else { const o=it.o;
+        if(o.kind==='flame') drawFlame(ctx,it.x,it.y,it.s*o.size,time,o.seed,o.amount);
+        else if(o.kind==='tflame') drawFlame2(ctx,it.x,it.y,it.s*o.size,time,o.seed,o.amount,o.pal);
+        else if(o.kind==='aglow'){ ctx.save(); ctx.globalCompositeOperation='lighter'; drawGlow(ctx,it.x,it.y,it.s*o.size,o.color,o.opacity); ctx.restore(); }
+        else if(o.kind==='puff') drawPuff(ctx,it.x,it.y,it.s*o.size,o.opacity,o.tone);
+        else if(o.kind==='glow') drawGlow(ctx,it.x,it.y,it.s*o.size,o.color,o.opacity); } }
+    return items.length; }
+
+  return { V3,Col,Obj,Group,Scene,Mesh,Light,Sprite,Ring,Grid,Shadow,Mat,Geo,
+    drawFlame,lathe,addCap,Cylinder,Disc,Sphere,Torus,Box,Arc,Grain,Crystal, makeCamera, render };
+})();
+
+/* ============ Lab3D: scene lifecycle, orbit camera by mouse / finger ============ */
+const Lab3D = (function(){
+  let active = null;
+  function dispose(){
+    if(!active) return;
+    cancelAnimationFrame(active.raf);
+    active.teardown();
+    active = null;
+  }
+  function createScene(container, opts){
+    dispose();
+    opts = opts || {};
+    const canvas = document.createElement('canvas');
+    container.innerHTML = "";
+    container.appendChild(canvas);
+    const dpr = Math.min(window.devicePixelRatio||1, 2);
+    let W = 300, H = 300;
+    const baseRadius0 = opts.radius || 6.4; let radius = baseRadius0, cam = null;
+    function resize(){
+      const w = container.clientWidth||300, h = container.clientHeight||300;
+      W = Math.max(50, Math.round(w*dpr)); H = Math.max(50, Math.round(h*dpr));
+      canvas.width = W; canvas.height = H;
+      radius = opts.fitW ? Math.max(baseRadius0, opts.fitW/(0.65*(w/h))) : baseRadius0*Math.max(1, 1.45/(w/h)); if(cam) cam = L3.makeCamera(azimuth, polar, radius, targetY, dpr);
+    }
+    resize();
+    let ctx = null;
+    try{ ctx = canvas.getContext('2d'); }catch(e){ ctx = null; }
+    if(!ctx){ container.innerHTML = ""; return null; }
+
+    const scene = new L3.Scene();
+    const root = new L3.Group();
+    scene.add(root);
+        const targetY = opts.targetY!=null ? opts.targetY : 0.9;
+    let azimuth = opts.azimuth!=null ? opts.azimuth : 0.5;
+    let polar = opts.polar!=null ? opts.polar : 1.12;
+    cam = L3.makeCamera(azimuth, polar, radius, targetY, dpr);
+
+    let dragging=false, lastX=0, lastY=0, userInteracted=false;
+    function pdown(e){ dragging=true; lastX=e.clientX; lastY=e.clientY; userInteracted=true;
+      canvas.style.cursor="grabbing"; try{ canvas.setPointerCapture(e.pointerId); }catch(err){} }
+    function pmove(e){ if(!dragging) return;
+      const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+      azimuth -= dx*0.0072; polar -= dy*0.0072; polar = Math.max(0.5, Math.min(1.5, polar));
+      cam = L3.makeCamera(azimuth, polar, radius, targetY, dpr); }
+    function pup(){ dragging=false; canvas.style.cursor="grab"; }
+    canvas.style.cursor = "grab";
+    canvas.addEventListener('pointerdown', pdown);
+    canvas.addEventListener('pointermove', pmove);
+    canvas.addEventListener('pointerup', pup);
+    canvas.addEventListener('pointerleave', pup);
+
+    let ro = null;
+    function onResize(){ resize(); }
+    if(typeof ResizeObserver !== 'undefined'){ ro = new ResizeObserver(onResize); ro.observe(container); }
+    else window.addEventListener('resize', onResize);
+
+    const updaters = [];
+    let last = performance.now();
+    function loop(){
+      active.raf = requestAnimationFrame(loop);
+      const t = performance.now(), dt = Math.min(0.05, (t-last)/1000); last = t;
+      if(!dragging && !userInteracted){ azimuth += 0.0014; cam = L3.makeCamera(azimuth, polar, radius, targetY, dpr); }
+      for(let i=0;i<updaters.length;i++){ try{ updaters[i](t, dt); }catch(e){} }
+      L3.render(ctx, W, H, scene, cam, t);
+    }
+    active = {
+      raf: 0,
+      teardown(){
+        canvas.removeEventListener('pointerdown', pdown);
+        canvas.removeEventListener('pointermove', pmove);
+        canvas.removeEventListener('pointerup', pup);
+        canvas.removeEventListener('pointerleave', pup);
+        if(ro) ro.disconnect(); else window.removeEventListener('resize', onResize);
+        if(canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      }
+    };
+    loop();
+
+    return { scene, root,
+      addUpdater(fn){ updaters.push(fn); return fn; },
+      removeUpdater(fn){ const i=updaters.indexOf(fn); if(i>=0) updaters.splice(i,1); },
+      /* run fn(progress 0..1) for ms milliseconds, then call done */
+      tween(ms, fn, done){ const t0=performance.now(), api=this; const u=function(t){ const k=Math.min(1,(t-t0)/ms); fn(k); if(k>=1){ api.removeUpdater(u); if(done) done(); } }; api.addUpdater(u); },
+      dispose };
+  }
+  return { createScene, dispose };
+})();
+
+/* ============ Lab3DKit: glassware, porcelain, metal, liquids and effects ============ */
+const Lab3DKit = (function(){
+  const Mat = L3.Mat;
+  const rnd = (a,b)=>a+Math.random()*(b-a);
+  const lerp = (a,b,t)=>a+(b-a)*t;
+  function interp(tab, y){            // tab = [[y,r],...] ascending
+    if(y<=tab[0][0]) return tab[0][1];
+    for(let i=1;i<tab.length;i++){ if(y<=tab[i][0]){ const k=(y-tab[i-1][0])/((tab[i][0]-tab[i-1][0])||1); return lerp(tab[i-1][1],tab[i][1],k); } }
+    return tab[tab.length-1][1];
+  }
+  function unit(g, bias){ g.isUnit = true; g.sortBias = bias||0; return g; }
+  function mesh(geo, mat, shell){ const m = new L3.Mesh(geo, mat); if(shell) m.shell = shell; return m; }
+  /* place a unit cylinder (height 1, radius 1) along the segment p0 -> p1 */
+  function seg(m, p0, p1, r){
+    const dx=p1[0]-p0[0], dy=p1[1]-p0[1], dz=p1[2]-p0[2], len=Math.sqrt(dx*dx+dy*dy+dz*dz)||1e-6;
+    m.position.set((p0[0]+p1[0])/2,(p0[1]+p1[1])/2,(p0[2]+p1[2])/2);
+    m.scale.set(r,len,r); m.rotation.x = Math.acos(Math.max(-1,Math.min(1,dy/len))); m.rotation.y = Math.atan2(dx,dz);
+  }
+  const unitCyl = ()=>L3.Cylinder(1,1,1,10);
+  function shadow(g, r, s){ const sh = new L3.Shadow(r, s==null?0.34:s); g.add(sh); return sh; }
+
+  /* ---- materials ---- */
+  const glass  = ()=>new Mat({kind:'glass', opacity:0.55, tint:0x8fc4cc, cull:false});
+  const steel  = ()=>new Mat({color:0x9aa5ad, spec:0.9, shine:26});
+  const darkM  = ()=>new Mat({color:0x3a3633, spec:0.2, shine:12});
+  const paper  = ()=>new Mat({color:0xf5f2e8, spec:0, cull:true});
+
+  /* ---- liquids: a truncated cone that always fits the inside of the vessel ---- */
+  function liquid(tint, opacity){
+    const me = mesh(L3.Cylinder(0.5,0.5,0.1,28), new Mat({kind:'liquid', tint:tint, opacity:opacity!=null?opacity:0.6, cull:false}), [1,3]);
+    me.visible = false; me.userData = {h:-1}; return me;
+  }
+  function setLevel(me, vessel, h){
+    const vd = vessel.userData;
+    if(h < 0.004){ me.visible=false; me.userData.h=-1; return; }
+    if(Math.abs(h-me.userData.h) < 0.0012 && me.visible) return;
+    me.userData.h = h; me.visible = true;
+    if(vd.lprof){
+      const top = vd.baseY + h, pr = vd.lprof, pts = [];
+      for(let i=0;i<pr.length;i++){
+        if(pr[i][1] <= top){ pts.push([pr[i][0], pr[i][1]]); }
+        else { const a = pr[i-1], b = pr[i], f = (top-a[1])/(b[1]-a[1]); pts.push([a[0]+(b[0]-a[0])*f, top]); break; }
+      }
+      if(pts[pts.length-1][1] < top) pts.push([pts[pts.length-1][0], top]);
+      pts.push([0.001, top]);
+      me.geometry = L3.lathe(pts, 28); me.position.y = 0; return;
+    }
+    const y0 = vd.baseY, rb = Math.max(0.02, vd.radiusAt(y0)-0.012), rt = Math.max(0.02, vd.radiusAt(y0+h)-0.012);
+    me.geometry = L3.Cylinder(rt, rb, h, 28); me.position.y = y0 + h/2;
+  }
+
+  /* ---- vessels ---- */
+  function beaker(opts){
+    opts = opts || {};
+    const g = unit(new L3.Group());
+    const prof = [[0.001,0.04],[0.72,0.04],[0.80,0.07],[0.85,0.16],[0.85,1.70],[0.875,1.74]];
+    g.add(mesh(L3.lathe(prof,44), glass(), [0,4]));
+    const rim = mesh(L3.Torus(0.862,0.028,6,44), new Mat({color:0xe9f3f3, opacity:0.5, spec:0.8, shine:40, cull:false}), [0,4]);
+    rim.position.y = 1.72; g.add(rim);
+    const mk = new Mat({color:0xffffff, opacity:0.92, cull:false});
+    [0.45,0.85,1.25].forEach((y,i)=>{ const a = mesh(L3.Arc(0.862,0.15,i===1?0.75:0.55,y,y+0.022,5), mk, [0,4]); g.add(a); });
+    const patch = mesh(L3.Arc(0.861,0.16,0.9,1.38,1.60,6), new Mat({color:0xfafafa, opacity:0.55, cull:false}), [0,4]); g.add(patch);
+    g.userData = {baseY:0.06, maxHeight:1.5, innerRadius:0.8, radiusAt:()=>0.84};
+    if(opts.shadow!==false) shadow(g, 1.15, 0.4);
+    return g;
+  }
+  function flask(opts){
+    opts = opts || {};
+    const g = unit(new L3.Group());
+    const prof = [[0.001,0.04],[0.78,0.04],[0.90,0.10],[0.93,0.20],[0.30,1.34],[0.265,1.42],[0.265,1.68],[0.30,1.73],[0.34,1.75]];
+    g.add(mesh(L3.lathe(prof,44), glass(), [0,4]));
+    const rim = mesh(L3.Torus(0.335,0.024,6,28), new Mat({color:0xe9f3f3, opacity:0.5, spec:0.8, shine:40, cull:false}), [0,4]);
+    rim.position.y = 1.755; g.add(rim);
+    const tab = [[0.04,0.78],[0.10,0.88],[0.20,0.91],[1.34,0.27]];
+    g.userData = {baseY:0.07, maxHeight:0.75, innerRadius:0.7, radiusAt:(y)=>interp(tab,y)*0.97};
+    if(opts.shadow!==false) shadow(g, 1.3, 0.42);
+    return g;
+  }
+  function funnel(){
+    const g = unit(new L3.Group());
+    const prof = [[0.13,0.0],[0.13,0.50],[0.97,1.58],[1.0,1.62]];
+    g.add(mesh(L3.lathe(prof,44), glass(), [0,4]));
+    const rim = mesh(L3.Torus(0.995,0.026,6,44), new Mat({color:0xe9f3f3, opacity:0.5, spec:0.8, shine:40, cull:false}), [0,4]);
+    rim.position.y = 1.625; g.add(rim);
+    const tab = [[0.56,0.11],[1.5,0.86]];
+    g.userData = {baseY:0.60, maxHeight:0.85, radiusAt:(y)=>interp(tab,y)};
+    return g;
+  }
+  function filterPaper(){
+    const prof = [[0.11,0.52],[0.89,1.53],[0.875,1.555],[0.10,0.55]];
+    const m = mesh(L3.lathe(prof,44,[4,4,0]), paper());
+    m.userData = {wet:0};
+    return m;
+  }
+  function dish(){
+    const g = unit(new L3.Group());
+    const prof = [[0.30,0.0],[0.50,0.0],[0.62,0.035],[0.85,0.14],[1.02,0.30],[1.08,0.40],[1.10,0.44],
+                  [1.065,0.455],[1.03,0.43],[1.00,0.40],[0.92,0.30],[0.74,0.17],[0.52,0.095],[0.001,0.075]];
+    const tags = [4,4,4,4,4,4,4,4,0,0,0,0,0];
+    const m = mesh(L3.lathe(prof,56,tags), new Mat({color:0xf3efe4, spec:0.55, shine:36}));
+    g.add(m);
+    const tab = [[0.075,0.52],[0.095,0.54],[0.17,0.74],[0.30,0.92],[0.40,1.0]];
+    g.userData = {baseY:0.078, maxHeight:0.3, innerRadius:0.95, radiusAt:(y)=>interp(tab,y)};
+    return g;
+  }
+  /* tripod ring + asbestos gauze; legs are separate sorting units */
+  const RIG_H = 1.9;
+  function rig(){
+    const g = new L3.Group();
+    for(let i=0;i<3;i++){
+      const a = i*Math.PI*2/3 + 0.5, u = unit(new L3.Group());
+      const leg = mesh(unitCyl(), steel()); seg(leg,[Math.sin(a)*0.93,RIG_H-0.03,Math.cos(a)*0.93],[Math.sin(a)*1.42,0.0,Math.cos(a)*1.42],0.04);
+      u.add(leg); g.add(u);
+      const foot = mesh(L3.Sphere(0.06,8,6), darkM()); foot.position.set(Math.sin(a)*1.42,0.04,Math.cos(a)*1.42); u.add(foot);
+      shadow(u, 0.26, 0.28).position.set(Math.sin(a)*1.42,0,Math.cos(a)*1.42);
+    }
+    const top = unit(new L3.Group(), 0.06); g.add(top);
+    const ring = mesh(L3.Torus(0.96,0.04,6,44), steel()); ring.position.y = RIG_H-0.03; top.add(ring);
+    const disc = mesh(L3.Disc(0.34,32), new Mat({color:0xdedbd0, opacity:0.5, cull:false})); disc.position.y = RIG_H-0.015; top.add(disc);
+    const gz = new L3.Grid(1.9, 12, 0x5e6a6e); gz.position.y = RIG_H-0.005; top.add(gz);
+    return g;
+  }
+  function lamp(){
+    const g = unit(new L3.Group());
+    const prof = [[0.001,0.02],[0.58,0.02],[0.68,0.08],[0.74,0.28],[0.72,0.52],[0.58,0.78],[0.30,0.92],[0.22,0.99],[0.22,1.08]];
+    g.add(mesh(L3.lathe(prof,36), new Mat({kind:'glass', opacity:0.75, tint:0x7fb1c0, cull:false}), [0,4]));
+    const fuel = liquid(0xb4d6e6, 0.35); g.add(fuel);
+    setLevel(fuel, {userData:{baseY:0.04, radiusAt:()=>0.66}}, 0.36);
+    const holder = mesh(L3.Cylinder(0.15,0.17,0.26,16), steel()); holder.position.y = 1.20; g.add(holder);
+    const wickM = mesh(L3.Cylinder(0.045,0.045,0.14,8), new Mat({color:0xe8dcc0})); wickM.position.y = 1.40; g.add(wickM);
+    const tip = mesh(L3.Sphere(0.045,8,6), new Mat({color:0x2a2420})); tip.position.y = 1.47; g.add(tip);
+    const cap = new L3.Group();
+    const capBody = mesh(L3.Cylinder(0.20,0.20,0.44,18,false), steel()); capBody.position.y = 0.22; cap.add(capBody);
+    cap.position.y = 1.10; g.add(cap);
+    const flame = new L3.Sprite('flame', 1.12); flame.position.y = 1.47; flame.amount = 0; flame.visible = false; g.add(flame);
+    const light = new L3.Light(0xffa550, 0); light.position.y = 1.7; g.add(light);
+    shadow(g, 1.0, 0.4);
+    g.scale.setScalar(0.84);
+    g.userData = {flame, light, cap};
+    return g;
+  }
+  /* rod made of two pieces so the part above the water is not painted over by the water surface */
+  function rod(){
+    const g = new L3.Group();
+    const mA = new Mat({color:0xe3f0f1, opacity:0.78, spec:1, shine:60, cull:true});
+    const lo = mesh(unitCyl(), mA); lo.pass = 2; const hi = mesh(unitCyl(), mA); hi.pass = 4;
+    g.add(lo); g.add(hi);
+    g.userData = {lo:lo, hi:hi};
+    return g;
+  }
+  function rodSet(r, tip, top, surfY){
+    const ud = r.userData, k = (surfY-tip[1])/(top[1]-tip[1]);
+    if(k > 0 && k < 1){
+      const mid = [tip[0]+(top[0]-tip[0])*k, surfY, tip[2]+(top[2]-tip[2])*k];
+      ud.lo.visible = true; ud.hi.visible = true; seg(ud.lo, tip, mid, 0.034); seg(ud.hi, mid, top, 0.034);
+    } else { ud.lo.visible = false; ud.hi.visible = true; seg(ud.hi, tip, top, 0.034); }
+  }
+  function tongs(){
+    const g = new L3.Group(), m = steel();
+    const a = mesh(unitCyl(), m), b = mesh(unitCyl(), m), c = mesh(unitCyl(), m), d = mesh(unitCyl(), m);
+    g.add(a); g.add(b); g.add(c); g.add(d);
+    g.userData = {a:a,b:b,c:c,d:d};
+    return g;
+  }
+  /* hand-held tongs gripping a point (gx,gy,gz) from the +x side */
+  function tongsAt(g, gx, gy, gz){
+    const u = g.userData;
+    seg(u.a,[gx-0.06,gy+0.10,gz],[gx+1.15,gy+0.55,gz+0.05],0.03);
+    seg(u.b,[gx+0.06,gy-0.10,gz],[gx+1.15,gy+0.75,gz-0.05],0.03);
+    seg(u.c,[gx-0.06,gy+0.10,gz],[gx-0.07,gy-0.08,gz],0.034);
+    seg(u.d,[gx+0.06,gy-0.10,gz],[gx+0.07,gy+0.08,gz],0.034);
+  }
+  function bottle(color, solid){    // a small jar / bottle for the pouring props (mouth at y = 0.93)
+    const g = new L3.Group();
+    const prof = [[0.001,0],[0.34,0],[0.38,0.05],[0.38,0.62],[0.30,0.70],[0.16,0.78],[0.16,0.9],[0.19,0.93]];
+    const mt = solid ? new Mat({color:color, spec:0.5, shine:30, cull:false}) : new Mat({kind:'glass', opacity:0.8, tint:color, cull:false});
+    g.add(mesh(L3.lathe(prof,24), mt, [0,4]));
+    return g;
+  }
+  const grainTab = {};
+  function sandGrain(seed){ const m = mesh(L3.Grain(0.046,seed), new Mat({color:0xb28650, spec:0.1, shine:10})); return m; }
+  function saltGrain(seed){ const m = mesh(L3.Crystal(0.062,seed), new Mat({color:0xfafbfb, spec:0.9, shine:50})); return m; }
+  function crystal(seed, s){ return mesh(L3.Crystal(s||0.085,seed), new Mat({color:0xffffff, spec:0.9, shine:60})); }
+
+  /* ---- effects ---- */
+  function stream(parent, tint){
+    const m = mesh(L3.Cylinder(1,1,1,8), new Mat({kind:'liquid', tint:tint, opacity:0.95, cull:false}), [1,3]);
+    m.visible = false; parent.add(m);
+    return { m:m, set(x,z,yTop,yBot,r){ if(yTop-yBot<0.01){ m.visible=false; return; } m.visible=true; m.position.set(x,(yTop+yBot)/2,z); m.scale.set(r||0.04,yTop-yBot,r||0.04); }, hide(){ m.visible=false; } };
+  }
+  function ripples(parent, n, color){
+    const rs = [];
+    for(let i=0;i<n;i++){ const r = new L3.Ring(0.1); r.visible = false; r.pass = 3; r.color.set(color||0xffffff); parent.add(r); rs.push({r:r, age:Math.random()}); }
+    return { set(active, x, y, z, maxR, dt){
+      rs.forEach(o=>{
+        if(!active && !o.r.visible) return;
+        o.age += dt*1.25;
+        if(o.age >= 1){ if(active){ o.age = 0; } else { o.r.visible = false; return; } }
+        o.r.visible = true; o.r.position.set(x,y+0.004,z); o.r.radius = Math.max(0.03, o.age*maxR); o.r.opacity = 0.7*(1-o.age); o.r.width = 1.4;
+      }); },
+      hide(){ rs.forEach(o=>{ o.r.visible=false; }); } };
+  }
+  function steamPuffs(parent, n){
+    const ps = [];
+    for(let i=0;i<n;i++){ const s = new L3.Sprite('puff', 0.2); s.visible = false; s.pass = 5; parent.add(s); ps.push({s:s, age:i/n, x:0, z:0, vx:0, vz:0}); }
+    return { update(active, cx, cy, cz, r, dt, strength){
+      ps.forEach(o=>{
+        if(!active && !o.s.visible) return;
+        o.age += dt*0.30;
+        if(o.age >= 1){ if(active){ o.age = 0; const a = Math.random()*Math.PI*2, d = Math.sqrt(Math.random())*r; o.x = Math.cos(a)*d; o.z = Math.sin(a)*d; o.vx = rnd(-0.12,0.12); o.vz = rnd(-0.12,0.12); } else { o.s.visible = false; return; } }
+        const a = o.age;
+        o.s.visible = true;
+        o.s.position.set(cx+o.x+o.vx*a*3+Math.sin(a*7+o.x*5)*0.05, cy+a*1.7, cz+o.z+o.vz*a*3);
+        o.s.size = (0.10+0.30*a)*(0.7+0.5*strength);
+        o.s.opacity = Math.sin(Math.PI*Math.min(1,a))*0.32*strength;
+      }); },
+      hide(){ ps.forEach(o=>{ o.s.visible=false; }); } };
+  }
+  function popIn(m, ms, scene3d, s1){
+    const target = s1 || 1; m.scale.set(0.001,0.001,0.001);
+    scene3d.tween(ms, k=>{ const e = 1-Math.pow(1-k,3); const v = Math.max(0.001,e*target); m.scale.set(v,v,v); });
+  }
+  return { RIG_H, Mat, rnd, lerp, interp, unit, mesh, seg, shadow, glass, steel, paper,
+    liquid, setLevel, beaker, flask, funnel, filterPaper, dish, rig, lamp, rod, rodSet, tongs, tongsAt, bottle,
+    sandGrain, saltGrain, crystal, stream, ripples, steamPuffs, popIn };
+})();
+
+function kicker(i, title){
+  return '<div class="step-kicker"><span class="step-index">Этап '+(i+1)+' / '+STEP_DEFS.length+'</span> · '+title+'</div>';
+}
+function navButtons(prevLabel, nextEnabled, onNext, nextLabel){
+  const wrap = document.createElement('div'); wrap.className="step-nav-btns";
+  const prev = document.createElement('button'); prev.className="btn ghost"; prev.textContent="← Назад";
+  prev.disabled = S.current===0;
+  prev.addEventListener('click', ()=>goTo(S.current-1));
+  const next = document.createElement('button'); next.className = nextEnabled ? "btn primary" : "btn ghost"; next.textContent = nextEnabled ? (nextLabel || "Далее →") : "Пропустить →";
+  next.disabled = S.current>=STEP_DEFS.length-1;
+  next.addEventListener('click', ()=>{ playClick(); if(nextEnabled && onNext) onNext(); goTo(S.current+1); });
+  wrap.appendChild(prev); wrap.appendChild(next);
+  return wrap;
+}
+
+/* ============ EQUIPMENT SVG ICONS ============ */
+const EQUIP = [{"name": "Штатив для пробирок и пробирки", "desc": "В одной пробирке получают газ, в другой — исследуют его действие на растворы.", "svg": "<svg viewBox=\"0 0 64 64\"><path d=\"M22 8v38a10 10 0 0 0 20 0V8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.6\"/><path d=\"M23 30h18v16a9 9 0 0 1-18 0z\" fill=\"#dfeaf0\" opacity=\".85\"/></svg>"}, {"name": "Газоотводная трубка", "desc": "Изогнутая трубка с пробкой отводит газ из пробирки в приёмник.", "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"10\" y=\"40\" width=\"20\" height=\"14\" rx=\"3\" fill=\"#8a5a3a\"/><path d=\"M20 40V14h30v30\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/></svg>"}, {"name": "Стакан", "desc": "Стакан для сбора углекислого газа (газ тяжелее воздуха).", "svg": "<svg viewBox=\"0 0 64 64\"><path d=\"M18 8h28v6l6 34a5 5 0 0 1-5 6H17a5 5 0 0 1-5-6l6-34z\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.5\"/><path d=\"M15 34h34\" stroke=\"var(--ink)\" stroke-width=\"1.2\" stroke-dasharray=\"2 3\"/></svg>"}, {"name": "Мел или мрамор и соляная кислота", "desc": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑.", "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"16\" y=\"14\" width=\"32\" height=\"42\" rx=\"5\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><circle cx=\"26\" cy=\"46\" r=\"5\" fill=\"#e9e6e0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><circle cx=\"37\" cy=\"48\" r=\"4.5\" fill=\"#e9e6e0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/></svg>"}, {"name": "Растворы-индикаторы", "desc": "Известковая вода, NaOH, фенолфталеин, лакмус, дистиллированная вода.", "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"22\" y=\"22\" width=\"20\" height=\"34\" rx=\"5\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.4\"/><rect x=\"24\" y=\"36\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#d1306e\" opacity=\".8\"/><rect x=\"28\" y=\"12\" width=\"8\" height=\"12\" fill=\"var(--ink)\"/></svg>"}];
+
+function renderStage(){
+  Lab3D.dispose();
+  const stage = document.getElementById('stage');
+  stage.innerHTML = "";
+  const id = STEP_DEFS[S.current].id;
+  const renderers = {goal: renderGoal, hypothesis: renderHypothesis, safety: renderSafety, equipment: renderEquipment, procedure: renderProcedure, exp1: renderExp1, exp2: renderExp2, exp3: renderExp3, exp4: renderExp4, tables: renderTables, conclusion: renderConclusion};
+  renderers[id]();
+}
+
+function renderGoal(){
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"Тема и цель работы") + '<h2>'+"Взаимодействие карбонатов с разбавленными кислотами"+'</h2>' +
+    '<p class="lead">'+"Карбонаты (мел, мрамор, известняк) реагируют с кислотами с выделением углекислого газа. Вы получите этот газ и докажете его присутствие с помощью горящей лучинки, известковой воды, щёлочи с фенолфталеином и лакмуса."+'</p>'+
+    '<div class="callout"><b>Цель работы:</b> '+"исследовать реакции разбавленных кислот с некоторыми карбонатами, осуществлять на практике качественную реакцию на углекислый газ (цель обучения по КТП: 7.2.2.3)."+'</div>'+
+    '<div class="grid-2"><div class="callout"><b>Реактивы:</b> '+"кусочки мела или мрамора, разбавленный раствор соляной кислоты, растворы гидроксида натрия и известковой воды, дистиллированная вода, фенолфталеин, лакмус."+'</div>'+
+    '<div class="callout"><b>Что вы будете делать:</b> '+"4 опыта — получение CO₂ и проверка лучинкой, пропускание CO₂ через известковую воду, раствор NaOH с фенолфталеином и воду с лакмусом."+'</div></div>';
+  p.appendChild(navButtons(null, true, ()=>markComplete("goal"), "К гипотезе →"));
+  document.getElementById('stage').appendChild(p);
+}
+function renderHypothesis(){
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"Сформулируйте гипотезу") + '<h2>Гипотеза</h2>'+
+    '<p class="lead">'+"Что произойдёт с горящей лучинкой, известковой водой, раствором щёлочи с фенолфталеином и лакмусом в воде при действии углекислого газа?"+'</p>'+
+    '<label class="field-label" for="hypInput">Ваша гипотеза</label>'+
+    '<textarea id="hypInput" rows="4" placeholder='+"\"Например: лучинка погаснет, известковая вода помутнеет, фенолфталеин обесцветится, лакмус покраснеет…\""+'></textarea>'+
+    '<div class="callout" id="hintBox" style="display:none;">Пример гипотезы: «'+"Углекислый газ не поддерживает горение — лучинка погаснет; известковая вода помутнеет; щёлочь нейтрализуется и фенолфталеин обесцветится; в воде образуется кислота, и лакмус покраснеет."+'»</div>'+
+    '<div class="hero-actions" style="margin-top:.6em;"><button class="btn ghost small" id="showHint">Показать пример гипотезы</button></div>';
+  p.querySelector('#hypInput').value = S.hypothesis;
+  p.querySelector('#hypInput').addEventListener('input', e=>{ S.hypothesis = e.target.value; saveState(); updateNext(); });
+  p.querySelector('#showHint').addEventListener('click', ()=>{ p.querySelector('#hintBox').style.display='block'; playClick(); });
+  const navSlot = document.createElement('div'); p.appendChild(navSlot);
+  function updateNext(){ navSlot.innerHTML = ""; const ok = S.hypothesis.trim().length >= 8; navSlot.appendChild(navButtons(null, ok, ()=>markComplete("hypothesis"), "К технике безопасности →")); }
+  updateNext();
+  document.getElementById('stage').appendChild(p);
+}
+const SAFETY_ITEMS = ["Растворы кислоты и щёлочи беру пипеткой, малыми порциями; не наклоняюсь над пробиркой.", "При попадании кислоты или щёлочи на кожу сразу смываю большим количеством воды и сообщаю учителю.", "Газоотводную трубку вставляю в пробку осторожно, придерживая стекло через ткань.", "Горящую лучинку держу осторожно и после опыта гашу в воде."];
+function renderSafety(){
+  const p = el('<div class="panel"></div>');
+  let listHtml = '<ul class="safety-list">';
+  SAFETY_ITEMS.forEach((t,i)=>{ listHtml += '<li><input type="checkbox" data-i="'+i+'" '+(S.safetyChecks[i]?'checked':'')+'><span>'+t+'</span></li>'; });
+  listHtml += '</ul>';
+  p.innerHTML = kicker(S.current,"Проверка знаний по ТБ") + '<h2>Техника безопасности</h2>'+
+    '<p class="lead">'+"В работе требуется соблюдение правил работы с кислотами и щелочами."+' Отметьте каждое правило, подтверждая, что вы будете его соблюдать, и ответьте на контрольный вопрос.</p>' + listHtml +
+    '<div class="callout warn"><b>Контрольный вопрос.</b> '+"Капля раствора щёлочи попала на руку. Что делать?"+'</div><div class="quiz-options" id="quizOpts"></div><div class="exp-status" id="safetyStatus"></div>';
+  const opts = [{"t": "Сразу смыть большим количеством воды и сообщить учителю", "correct": true}, {"t": "Вытереть салфеткой", "correct": false}, {"t": "Ничего, пятно высохнет", "correct": false}];
+  const optWrap = p.querySelector('#quizOpts');
+  opts.forEach(o=>{
+    const b = document.createElement('button'); b.textContent = o.t;
+    if(S.safetyQuizAnswered){ b.disabled = true; if(o.correct) b.classList.add('correct'); }
+    b.addEventListener('click', ()=>{
+      if(S.safetyQuizAnswered) return; S.safetyQuizAnswered = true; S.safetyQuizCorrect = !!o.correct;
+      if(o.correct){ b.classList.add('correct'); playSuccess(); }
+      else { b.classList.add('wrong'); playError(); Array.from(optWrap.children).forEach(c=>{ if(c.textContent===opts.find(x=>x.correct).t) c.classList.add('correct'); }); }
+      Array.from(optWrap.children).forEach(c=>c.disabled=true); saveState(); updateNext();
+    });
+    optWrap.appendChild(b);
+  });
+  p.querySelectorAll('.safety-list input').forEach(cb=>{ cb.addEventListener('change', e=>{ S.safetyChecks[+e.target.dataset.i] = e.target.checked; playClick(); saveState(); updateNext(); }); });
+  const navSlot = document.createElement('div'); p.appendChild(navSlot);
+  function updateNext(){
+    const ok = S.safetyChecks.every(Boolean) && S.safetyQuizCorrect;
+    p.querySelector('#safetyStatus').textContent = ok ? "Готово — можно переходить к оборудованию." : (S.safetyQuizAnswered && !S.safetyQuizCorrect ? "Ответ неверный — выбран правильный вариант выше. Отметьте все пункты, чтобы продолжить." : "Отметьте все правила и ответьте на вопрос.");
+    navSlot.innerHTML = ""; navSlot.appendChild(navButtons(null, ok, ()=>markComplete("safety"), "К оборудованию →"));
+  }
+  updateNext();
+  document.getElementById('stage').appendChild(p);
+}
+function renderEquipment(){
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"Знакомство с оборудованием") + '<h2>Химическая посуда и оборудование</h2>'+
+    '<p class="lead">Нажмите на карточку, чтобы узнать, для чего нужен каждый предмет. Это оборудование появится в опытах ниже.</p>'+
+    '<div class="equip-grid" id="equipGrid"></div><div class="equip-detail" id="equipDetail">Выберите предмет из списка выше…</div>'+
+    '<div class="callout" style="margin-top:1em;"><b>Реактивы:</b> '+"кусочки мела или мрамора, разбавленный раствор соляной кислоты, растворы гидроксида натрия и известковой воды, дистиллированная вода, фенолфталеин, лакмус."+'</div>';
+  const grid = p.querySelector('#equipGrid');
+  EQUIP.forEach(item=>{
+    const c = document.createElement('div'); c.className="equip-card"; c.tabIndex=0;
+    c.innerHTML = item.svg + '<div class="name">'+item.name+'</div>';
+    c.addEventListener('click', ()=>{ p.querySelector('#equipDetail').innerHTML = '<b>'+item.name+'.</b> '+item.desc; playClick(); });
+    c.addEventListener('keydown', e=>{ if(e.key==='Enter') c.click(); });
+    grid.appendChild(c);
+  });
+  p.appendChild(navButtons(null, true, ()=>markComplete("equipment"), "К ходу работы →"));
+  document.getElementById('stage').appendChild(p);
+}
+function renderProcedure(){
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"План эксперимента") + '<h2>Ход работы</h2><ol class="procedure">'+
+    "<li><b>Опыт 1.</b> Получите углекислый газ из мрамора и кислоты, соберите его в стакан и проверьте лучинкой.</li><li><b>Опыт 2.</b> Пропустите газ через известковую воду.</li><li><b>Опыты 3 и 4.</b> Пропустите газ через раствор NaOH с фенолфталеином и через воду с лакмусом.</li>"+'</ol>'+
+    '<div class="callout">'+"Каждое действие нужно выполнить самому: перетаскивайте предметы в рабочую зону пальцем или мышью."+'</div>';
+  p.appendChild(navButtons(null, true, ()=>markComplete("procedure"), "Начать опыт 1 →"));
+  document.getElementById('stage').appendChild(p);
+}
+/* ---- helpers shared by the three 3D experiments ---- */
+const K = Lab3DKit;
+function pourSound(ms){
+  playPour(); const iv = setInterval(playPour, 560);
+  setTimeout(()=>clearInterval(iv), Math.max(0, ms-500));
+}
+const ease = k => k<0.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+const clamp01 = k => Math.max(0, Math.min(1, k));
+/* A vessel that tips over to pour. The pivot sits at the mouth. kind: jar | water | solution | filtrate */
+function makeProp(parent, kind, lip){
+  const pv = new L3.Group(); pv.position.set(lip[0], lip[1], lip[2]); parent.add(pv);
+  let body, mouth, sc = 1, liq = null;
+  if(kind==='jar'){ body = K.bottle(0xe8dfc9, true); mouth = 0.93; sc = 1.1; }
+  else if(kind==='water'){ body = K.bottle(0x7fb8dc, false); mouth = 0.93; sc = 1.15; liq = K.liquid(0x4d9fd6, 0.8); }
+  else if(kind==='solution'){ body = K.beaker({shadow:false}); body.isUnit = false; mouth = 1.74; sc = 0.5; liq = K.liquid(0x9cc4d8, 0.75); }
+  else { body = K.flask({shadow:false}); body.isUnit = false; mouth = 1.75; sc = 0.55; liq = K.liquid(0x7db9dc, 0.6); }
+  const holder = new L3.Group(); holder.scale.setScalar(sc); holder.position.y = -mouth*sc; holder.add(body); pv.add(holder);
+  if(liq){ pv.add(liq); liq.geometry = L3.Cylinder(0.26*sc*1.2,0.26*sc*1.2,0.34*sc,18); liq.visible = true; }
+  const api = { pv:pv, tilt:0, mouth:mouth*sc,
+    setTilt(th){ this.tilt = th; pv.rotation.z = th;
+      if(liq){ const c = [0.45*this.mouth/1.2*Math.sin(th), -0.5*this.mouth/1.2*Math.cos(th)];
+        liq.position.set(c[0], c[1]-0.12*sc*Math.cos(th), 0); const k = Math.max(0.001, 1-th/1.7); liq.scale.set(k, k, k); liq.visible = k>0.05; } },
+    remove(){ parent.remove(pv); } };
+  api.setTilt(0);
+  return api;
+}
+
+/* ---- shared helpers for the four 3D experiments of lab work 1 ---- */
+const KIND = {
+  fe:  {col:[0x4c5056,0x5a5f66,0x3f4348], spec:0.8, shine:28, r:[0.030,0.044]},
+  s:   {col:[0xe8cc27,0xf0d63c,0xd9bb1a], spec:0.2, shine:12, r:[0.034,0.048]},
+  fes: {col:[0x2b2928,0x373332,0x1f1d1c], spec:0.6, shine:24, r:[0.070,0.105]}
+};
+const GMAT = {};
+function grainMat(kind, v){
+  const key = kind+v;
+  if(!GMAT[key]){ const d = KIND[kind]; GMAT[key] = new K.Mat({color:d.col[v%3], spec:d.spec, shine:d.shine}); }
+  return GMAT[key];
+}
+function makeGrain(kind, seed){
+  const d = KIND[kind], r = d.r[0] + ((seed*37)%100)/100*(d.r[1]-d.r[0]);
+  return K.mesh(L3.Grain(r, seed), grainMat(kind, seed%3));
+}
+/* sheet of filter paper lying on the bench; it is sorted below everything that lies on it */
+function makeSheet(x, z, size){
+  const g = K.unit(new L3.Group(), 0); g.sortBias = -4; g.position.set(x, 0, z);
+  const pa = K.mesh(L3.Box(size, 0.03, size), new K.Mat({color:0xf4f1e7})); pa.position.y = 0.015; pa.pass = 1; g.add(pa);
+  K.shadow(g, size*0.72, 0.22);
+  return g;
+}
+/* heap of grains on a sheet. kinds: array of kinds picked at random per grain. Positions are local to the sheet. */
+function makePile(sheet, kinds, n, R, H, seed0){
+  const arr = [];
+  for(let i=0;i<n;i++){
+    const kind = kinds[i % kinds.length];
+    const m = makeGrain(kind, seed0 + i*3 + 1);
+    const a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random())*R;
+    const hh = H*(1-(r/R)*(r/R));
+    const lx = Math.cos(a)*r, lz = Math.sin(a)*r, ly = 0.04 + hh*(0.35+0.65*Math.random());
+    m.position.set(lx, ly, lz); m.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3);
+    sheet.add(m);
+    arr.push({m:m, kind:kind, lx:lx, ly:ly, lz:lz});
+  }
+  return arr;
+}
+function makeSpatula(){
+  const g = K.unit(new L3.Group(), 0.4);
+  const blade = K.mesh(L3.Box(0.72, 0.022, 0.30), K.steel()); g.add(blade);
+  const neck = K.mesh(L3.Box(0.5, 0.04, 0.06), K.steel()); neck.position.x = 0.55; g.add(neck);
+  const grip = K.mesh(L3.Box(0.9, 0.09, 0.10), new K.Mat({color:0x6b4a2b, spec:0.2, shine:10})); grip.position.x = 1.3; g.add(grip);
+  return g;
+}
+const lerpP = (a,b,k)=>[K.lerp(a[0],b[0],k),K.lerp(a[1],b[1],k),K.lerp(a[2],b[2],k)];
+/* piecewise path: frames = [[t, [x,y,z]], ...] */
+function pathAt(frames, s){
+  if(s <= frames[0][0]) return frames[0][1].slice();
+  for(let i=1;i<frames.length;i++){
+    if(s <= frames[i][0]){ const k = ease(clamp01((s-frames[i-1][0])/(frames[i][0]-frames[i-1][0]))); return lerpP(frames[i-1][1], frames[i][1], k); }
+  }
+  return frames[frames.length-1][1].slice();
+}
+/* the 3D workbench panel shared by all four experiments */
+function expUI(p, n, keys, defs, withBtns){
+  const layout = el('<div class="exp-layout"></div>');
+  const stageWrap = el('<div class="exp-stage-wrap"></div>');
+  const dz = el('<div class="stage stage3d dropzone" id="dz'+n+'"></div>');
+  stageWrap.appendChild(dz);
+  stageWrap.appendChild(el('<div class="drag-hint" id="hint'+n+'"></div>'));
+  layout.appendChild(stageWrap);
+  const controls = el('<div class="exp-controls"></div>');
+  const wb = el('<div class="workbench" id="workbench'+n+'"></div>');
+  keys.forEach(key=>{
+    const def = defs[key];
+    wb.appendChild(el('<div class="work-item" data-item="'+key+'"><div class="wi-icon">'+def.svg+'</div><div class="wi-label">'+def.label+'</div></div>'));
+  });
+  controls.appendChild(wb);
+  let btns = null;
+  if(withBtns){ btns = el('<div class="action-list" id="processBtns'+n+'"></div>'); controls.appendChild(btns); }
+  controls.appendChild(el('<div class="obs-box" id="obs'+n+'">Наблюдение появится здесь по ходу опыта…</div>'));
+  layout.appendChild(controls);
+  p.appendChild(layout);
+  document.getElementById('stage').appendChild(p);
+  const hint = p.querySelector('#hint'+n);
+  return { dz:dz, wb:wb, btns:btns, obs:p.querySelector('#obs'+n),
+    setHint(t){ hint.textContent = t; },
+    markUsed(key){ const nd = wb.querySelector('[data-item="'+key+'"]'); if(nd) nd.classList.add('used'); } };
+}
+function makeTube(){
+  const g = K.unit(new L3.Group(), 0);
+  const prof = [[0.001,0.0],[0.10,0.012],[0.19,0.05],[0.25,0.13],[0.28,0.26],[0.28,2.5],[0.30,2.55],[0.32,2.58]];
+  g.add(K.mesh(L3.lathe(prof, 36), K.glass(), [0,4]));
+  const rim = K.mesh(L3.Torus(0.315, 0.022, 6, 28), new K.Mat({color:0xe9f3f3, opacity:0.5, spec:0.8, shine:40, cull:false}), [0,4]);
+  rim.position.y = 2.575; g.add(rim);
+  const tab = [[0.0,0.0],[0.05,0.19],[0.13,0.25],[0.26,0.28],[2.5,0.28]];
+  g.userData = {baseY:0.02, maxHeight:2.4, radiusAt:(y)=>K.interp(tab,y)*0.94, lprof:[[0.001,0.02],[0.09,0.03],[0.17,0.06],[0.23,0.13],[0.262,0.26],[0.262,2.5]]};
+  K.shadow(g, 0.5, 0.3);
+  return g;
+}
+/* a column of powder at the bottom of a tube */
+function makePowder(tube, color, spec){
+  const m = K.mesh(L3.Cylinder(0.25, 0.235, 1, 20), new K.Mat({color:color, spec:spec||0.3, shine:18}));
+  tube.add(m); m.userData = {h:0};
+  return m;
+}
+function setPowder(pw, h, color){
+  pw.userData.h = h;
+  if(h < 0.01){ pw.visible = false; return; }
+  pw.visible = true; pw.geometry = L3.Cylinder(0.255, 0.235, h, 20); pw.position.y = 0.035 + h/2;
+  if(color != null) pw.material.color.set(color);
+}
+/* ---- shared helpers for labs 5-11 ---- */
+function jarSvg(fill, lid){
+  return '<svg viewBox="0 0 64 64"><rect x="16" y="14" width="32" height="42" rx="5" fill="none" stroke="var(--ink)" stroke-width="2.4"/>'+
+    '<rect x="13" y="8" width="38" height="8" rx="2" fill="'+(lid||'var(--ink)')+'"/>'+
+    '<rect x="18" y="32" width="28" height="22" rx="3" fill="'+fill+'" opacity=".85"/></svg>';
+}
+function dropperSvg(fill){
+  return '<svg viewBox="0 0 64 64"><rect x="22" y="22" width="20" height="34" rx="5" fill="none" stroke="var(--ink)" stroke-width="2.4"/><rect x="24" y="36" width="16" height="18" rx="3" fill="'+fill+'" opacity=".9"/><rect x="28" y="12" width="8" height="12" fill="var(--ink)"/><ellipse cx="32" cy="9" rx="5" ry="6" fill="#7a2a22"/></svg>';
+}
+function tubeSvg(fill){
+  return '<svg viewBox="0 0 64 64"><path d="M22 8v38a10 10 0 0 0 20 0V8" fill="none" stroke="var(--ink)" stroke-width="2.6"/><path d="M23 30h18v16a9 9 0 0 1-18 0z" fill="'+fill+'" opacity=".85"/></svg>';
+}
+const ICON_LAMP = (typeof EQUIP!=='undefined' && EQUIP.find(e=>/Спиртовка/.test(e.name))||{svg:''}).svg;
+function fmtT(T){ return T.toFixed(1).replace('.', ',')+' °C'; }
+function fmtTime(m){ const s = Math.round(m*60), mm = Math.floor(s/60), ss = s%60; return (mm<10?'0':'')+mm+':'+(ss<10?'0':'')+ss; }
+function makeThermo(){
+  const g = new L3.Group();
+  const tube = K.mesh(L3.Cylinder(0.055,0.055,2.3,12), K.glass(), [0,4]); tube.position.y = 1.15; g.add(tube);
+  const bulb = K.mesh(L3.Sphere(0.1,12,8), new K.Mat({color:0xd23a2e, spec:0.6, shine:30})); bulb.position.y = 0.1; g.add(bulb);
+  const col = K.mesh(L3.Cylinder(0.022,0.022,0.3,8), new K.Mat({color:0xd23a2e, spec:0.5, shine:24})); g.add(col);
+  const tk = new K.Mat({color:0x2b2b2b, cull:false});
+  for(let i=0;i<9;i++){ const t = K.mesh(L3.Box(i%2?0.06:0.1,0.012,0.012), tk); t.position.set(0.075,0.45+i*0.24,0.02); g.add(t); }
+  g.userData = {col:col, T:-1};
+  g.setT = function(T, lo, hi){
+    lo = lo==null?20:lo; hi = hi==null?100:hi;
+    const ud = g.userData; if(Math.abs(T-ud.T) < 0.05) return; ud.T = T;
+    const h = 0.12 + Math.max(0,Math.min(1,(T-lo)/(hi-lo)))*1.9;
+    col.geometry = L3.Cylinder(0.022,0.022,h,8); col.position.y = 0.1 + h/2;
+  };
+  g.setT(22);
+  return g;
+}
+function makeHud(dz, labels){
+  labels = labels || ['Температура','Время'];
+  const h = el('<div class="hud4"><div><span>'+labels[0]+'</span><b class="hT">22,0 °C</b></div><div><span>'+labels[1]+'</span><b class="hM">00:00</b></div></div>');
+  dz.appendChild(h);
+  return { T(v){ h.querySelector('.hT').textContent = (typeof v==='string') ? v : fmtT(v); }, M(v){ h.querySelector('.hM').textContent = (typeof v==='string') ? v : fmtTime(v); }, hideTime(){ h.querySelector('div:nth-child(2)').style.display='none'; } };
+}
+function setCapOf(lampG, k){
+  const c = lampG.userData.cap;
+  if(k<=0){ c.position.set(0,1.10,0); c.rotation.z = 0; return; }
+  if(k>=1){ c.position.set(1.05,0.19,0.25); c.rotation.z = Math.PI/2; return; }
+  const a = ease(k);
+  c.position.set(1.05*a, 1.10 + Math.sin(a*Math.PI)*0.9 - 0.91*a, 0.25*a); c.rotation.z = a*Math.PI/2;
+}
+function lampUpdate(lampG, flameK, t){
+  if(!lampG) return;
+  const ud = lampG.userData;
+  if(flameK > 0.01){ ud.flame.visible = true; ud.flame.amount = flameK; ud.light.intensity = flameK*(0.55+0.07*Math.sin(t*0.02)+0.05*Math.sin(t*0.047)); }
+  else { ud.flame.visible = false; ud.light.intensity = 0; }
+}
+/* rack for n tubes; tubes are drawn inside a holder scaled 1.1 */
+function makeRackN(n){
+  const g = K.unit(new L3.Group(), 0); g.sortBias = -4;
+  const wood = new K.Mat({color:0xb48c5a, spec:0.15, shine:10});
+  const W = n===1 ? 1.7 : 1.45*n+0.6, xs = [];
+  for(let i=0;i<n;i++) xs.push(n===1 ? 0 : (i-(n-1)/2)*1.45);
+  const base = K.mesh(L3.Box(W, 0.16, 1.0), wood); base.position.y = 0.08; g.add(base);
+  [-W/2+0.1, W/2-0.1].forEach(x=>{ const post = K.mesh(L3.Box(0.16, 0.5, 0.86), wood); post.position.set(x, 0.33, 0); g.add(post); });
+  const plank = K.mesh(L3.Box(W, 0.12, 0.86), wood); plank.position.y = 0.3; g.add(plank);
+  const hm = new K.Mat({color:0x2d2118});
+  xs.forEach(x=>{ const h = K.mesh(L3.Disc(0.33, 24), hm); h.position.set(x, 0.365, 0); g.add(h); });
+  K.shadow(g, W*0.5+0.4, 0.25);
+  g.userData = {xs:xs};
+  return g;
+}
+/* n tubes in a rack: returns {holder, tubes:[{t,liq,stream,rip,pw,lvl,x}]} */
+function buildTubes(scene3d, n, animate){
+  const holder = new L3.Group(); holder.scale.setScalar(1.1); scene3d.root.add(holder);
+  const rack = makeRackN(n); holder.add(rack);
+  const tubes = [];
+  rack.userData.xs.forEach(x=>{
+    const t = makeTube(); t.position.set(x, 0.16, 0); holder.add(t);
+    const pw = makePowder(t, 0xf2f2ee, 0.2); setPowder(pw, 0, null);
+    const liq = K.liquid(0xdfeaf0, 0.4); t.add(liq);
+    tubes.push({t:t, pw:pw, liq:liq, lvl:0, x:x, stream:K.stream(t, 0xdfeaf0), rip:K.ripples(t, 2, 0xffffff)});
+  });
+  if(animate) K.popIn(holder, 380, scene3d, 1.1);
+  return {holder:holder, rack:rack, tubes:tubes};
+}
+/* pipette over one tube of a buildTubes() scene */
+function pipetteInto(scene3d, B, T, tint, streamTint, fromLvl, toLvl, ms, onFrame, done){
+  const pip = makePipette(tint); scene3d.root.add(pip);
+  pip.rotation.z = 0.45;
+  const wx = B.holder.position.x + 1.1*T.x;
+  const tipTarget = [wx+0.12, 3.42, 0], start = [wx+1.7, 4.0, 0], bulb = pip.userData.bulb, inner = pip.userData.inner;
+  T.stream.m.material.tint.set(streamTint);
+  pourSound(ms*0.55);
+  scene3d.tween(ms, k=>{
+    const s = k*ms/1000, tot = ms/1000;
+    const enter = ease(clamp01(s/0.7)), leave = ease(clamp01((s-(tot-0.6))/0.6));
+    const e = enter*(1-leave);
+    const pos = [K.lerp(start[0],tipTarget[0],e), K.lerp(start[1],tipTarget[1],e), 0];
+    pip.position.set(pos[0], pos[1], 0);
+    const sq = clamp01((s-0.7)/(tot-1.9));
+    const flow = (s > 0.8 && s < tot-0.7) ? 1 : 0;
+    bulb.scale.set(1-0.15*Math.sin(Math.min(1,sq)*Math.PI*0.9), 1.35-0.2*sq, 1-0.15*sq);
+    inner.scale.y = Math.max(0.001, 1-sq); inner.position.y = 0.05 + 0.31*inner.scale.y;
+    const q = clamp01((s-0.9)/(tot-1.9));
+    T.lvl = K.lerp(fromLvl, toLvl, ease(q)); K.setLevel(T.liq, T.t, T.lvl);
+    const surf = T.t.userData.baseY + T.lvl;
+    const tipY = (pos[1]-0.03)/1.1 - 0.16;
+    if(flow){ T.stream.set(0.04, 0, tipY, Math.max(surf, T.t.userData.baseY+0.02), 0.014); } else T.stream.hide();
+    T.rip.set(flow > 0, 0.04, surf, 0, 0.14, 0.016);
+    onFrame && onFrame(s, tot);
+  }, ()=>{ T.stream.hide(); T.rip.hide(); scene3d.root.remove(pip); done && done(); });
+}
+/* a jar tilted over a tube pours powder / drops granule */
+function pourJarInto(scene3d, T, color, ms, onFrame, done){
+  const prop = makeProp(T.t, 'jar', [0.14, 2.95, 0]);
+  T.stream.m.material.tint.set(color); pourSound(ms*0.75);
+  scene3d.tween(ms, k=>{
+    const s = k*ms/1000, tot = ms/1000;
+    const tl = s<0.5 ? ease(s/0.5) : (s<tot-0.5 ? 1 : 1-ease((s-(tot-0.5))/0.5));
+    prop.setTilt(tl*1.95);
+    onFrame && onFrame(s, tot, k);
+  }, ()=>{ T.stream.hide(); prop.remove(); done && done(); });
+}
+/* generic line graph in a canvas: series [{name,color,pts:[[x,y]...],draw:0..1 (fraction drawn)}], opts{xmax,ymin,ymax,xlab,ylab,bands,labels,marks} */
+function makeGraph(host, o){
+  const GW = 760, GH = 440, PL = 58, PR = 18, PT = 18, PB = 48;
+  const cv = document.createElement('canvas'); cv.width = GW; cv.height = GH; host.appendChild(cv);
+  const ctx = cv.getContext('2d'); const cs = getComputedStyle(document.documentElement);
+  const css = (n,d)=>{ const v = cs.getPropertyValue(n).trim(); return v||d; };
+  const gx = x => PL + (x-o.xmin)/(o.xmax-o.xmin)*(GW-PL-PR), gy = y => GH-PB - (y-o.ymin)/(o.ymax-o.ymin)*(GH-PT-PB);
+  const api = {cv:cv, series:[], band:null, labels:[], wrong:null, gx:gx, gy:gy, GW:GW, GH:GH,
+    toData(ev){ const r = cv.getBoundingClientRect(), px = (ev.clientX-r.left)*GW/r.width, py = (ev.clientY-r.top)*GH/r.height; return {x:o.xmin+(px-PL)/(GW-PL-PR)*(o.xmax-o.xmin), y:o.ymin+(GH-PB-py)/(GH-PT-PB)*(o.ymax-o.ymin), px:px, py:py}; },
+    draw(){
+      const ink = css('--ink','#15303A'), soft = css('--ink-soft','#4E6870'), line = css('--line','#CBDAD6');
+      ctx.clearRect(0,0,GW,GH); ctx.fillStyle = css('--bg-panel','#FFFFFF'); ctx.fillRect(0,0,GW,GH);
+      ctx.font = '13px sans-serif'; ctx.textBaseline = 'middle';
+      const ys = o.ystep||10, xs = o.xstep||2;
+      for(let y=Math.ceil(o.ymin/ys)*ys; y<=o.ymax+1e-6; y+=ys){ const yy = gy(y); ctx.strokeStyle = line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PL,yy); ctx.lineTo(GW-PR,yy); ctx.stroke(); ctx.fillStyle = soft; ctx.textAlign = 'right'; ctx.fillText(String(y), PL-8, yy); }
+      for(let x=Math.ceil(o.xmin/xs)*xs; x<=o.xmax+1e-6; x+=xs){ const xx = gx(x); ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(xx,PT); ctx.lineTo(xx,GH-PB); ctx.stroke(); ctx.fillStyle = soft; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(x), xx, GH-PB+8); ctx.textBaseline = 'middle'; }
+      ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PL,PT); ctx.lineTo(PL,GH-PB); ctx.lineTo(GW-PR,GH-PB); ctx.stroke();
+      ctx.fillStyle = ink; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(o.xlab, (PL+GW-PR)/2, GH-12);
+      ctx.save(); ctx.translate(16,(PT+GH-PB)/2); ctx.rotate(-Math.PI/2); ctx.fillText(o.ylab, 0, 0); ctx.restore();
+      if(api.band){ ctx.fillStyle = 'rgba(232,117,42,.16)'; ctx.fillRect(gx(api.band[0]), PT, gx(api.band[1])-gx(api.band[0]), GH-PT-PB); }
+      api.series.forEach(s=>{
+        const n = Math.min(s.npts==null?s.pts.length:s.npts, s.pts.length), cK = s.curve==null?0:s.curve;
+        if(cK > 0 && n > 1){ ctx.strokeStyle = s.color; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath(); const upto = (n-1)*cK;
+          for(let i=0;i<n;i++){ if(i>upto+1e-6) break; const x = gx(s.pts[i][0]), y = gy(s.pts[i][1]); if(i===0) ctx.moveTo(x,y); else { const f = Math.min(1, upto-(i-1)), px = gx(s.pts[i-1][0]), py = gy(s.pts[i-1][1]); ctx.lineTo(px+(x-px)*f, py+(y-py)*f); } } ctx.stroke(); }
+        for(let i=0;i<n;i++){ ctx.fillStyle = s.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(gx(s.pts[i][0]), gy(s.pts[i][1]), 4.6, 0, 6.2832); ctx.fill(); ctx.stroke(); }
+      });
+      ctx.fillStyle = ink; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      api.labels.forEach(l=>ctx.fillText(l[2], gx(l[0]), gy(l[1])));
+      if(api.legend){ ctx.textAlign = 'left'; api.legend.forEach((l,i)=>{ ctx.fillStyle = l[1]; ctx.fillRect(PL+14, PT+10+i*20, 14, 4); ctx.fillStyle = ink; ctx.font = '13px sans-serif'; ctx.fillText(l[0], PL+34, PT+12+i*20); }); }
+      if(api.wrong){ ctx.fillStyle = 'rgba(193,68,59,.9)'; ctx.beginPath(); ctx.arc(api.wrong.px, api.wrong.py, 7, 0, 6.2832); ctx.fill(); }
+    } };
+  return api;
+}
+function tweenRaf(ms, fn, done){ const t0 = performance.now(); (function f(now){ const k = Math.min(1,(now-t0)/ms); fn(k); if(k<1) requestAnimationFrame(f); else done && done(); })(t0); }
+/* quiz block: opts [text...], ok index; E.ans[qi]; callbacks */
+function quizBlocks(host, Q, ans, onAns){
+  host.innerHTML = "";
+  Q.forEach((q, qi)=>{
+    const box = el('<div style="margin-top:1em;"><div class="callout warn"><b>Вопрос '+(qi+1)+'.</b> '+q.q+'</div><div class="quiz-options"></div><div class="callout" style="display:none;"></div></div>');
+    const ow = box.querySelector('.quiz-options'), ex = box.querySelectorAll('.callout')[1];
+    q.opts.forEach((t, oi)=>{
+      const b = document.createElement('button'); b.textContent = t;
+      const a = ans[qi];
+      if(a >= 0){ b.disabled = true; if(oi===q.ok) b.classList.add('correct'); else if(oi===a) b.classList.add('wrong'); }
+      b.addEventListener('click', ()=>{ if(ans[qi] >= 0) return; ans[qi] = oi; if(oi===q.ok) playSuccess(); else playError(); onAns(); });
+      ow.appendChild(b);
+    });
+    if(ans[qi] >= 0){ ex.style.display = 'block'; ex.innerHTML = '<b>Объяснение.</b> '+q.why; }
+    host.appendChild(box);
+  });
+}
+
+function makePipette(tint){
+  const g = K.unit(new L3.Group(), 0.5);
+  g.add(K.mesh(L3.lathe([[0.001,0.0],[0.02,0.0],[0.045,0.25],[0.06,0.8],[0.06,0.95]], 14), K.glass(), [0,4]));
+  const bulb = K.mesh(L3.Sphere(0.13, 12, 8), new K.Mat({color:0x7a2a22, spec:0.4, shine:20})); bulb.position.y = 1.07; bulb.scale.set(1, 1.35, 1); g.add(bulb);
+  const inner = K.mesh(L3.Cylinder(0.038, 0.022, 0.62, 10), new K.Mat({kind:'liquid', tint:tint, opacity:0.85, cull:false}), [1,3]); inner.position.y = 0.36; g.add(inner);
+  g.userData = {bulb:bulb, inner:inner};
+  return g;
+}
+/* dark smoke puffs */
+function makeSmoke(parent, n){
+  const ps = [];
+  for(let i=0;i<n;i++){ const s = new L3.Sprite('puff', 0.3); s.tone = [88,82,78]; s.visible = false; s.pass = 5; parent.add(s); ps.push({s:s, age:i/n, vx:(Math.random()-0.5)*0.4}); }
+  return { update(strength, bx, by, bz, dt){
+    ps.forEach(o=>{
+      if(strength <= 0.02 && !o.s.visible) return;
+      o.age += dt*0.32;
+      if(o.age >= 1){ if(strength > 0.02){ o.age = 0; o.vx = (Math.random()-0.5)*0.5; } else { o.s.visible = false; return; } }
+      const a = o.age; o.s.visible = true;
+      o.s.position.set(bx + o.vx*a*1.4 + Math.sin(a*6+o.vx*9)*0.07, by + a*1.9, bz);
+      o.s.size = 0.16 + 0.5*a; o.s.opacity = Math.sin(Math.PI*Math.min(1,a))*0.55*strength;
+    }); },
+    hide(){ ps.forEach(o=>{ o.s.visible = false; }); } };
+}
+
+/* ---- practical 3: carbonates + acids, CO2 reactions ---- */
+function tintTo(T, hex, ms, scene3d){
+  const m = T.liq.material, a = {r:m.tint.r, g:m.tint.g, b:m.tint.b}; m.tint.set(hex); const b = {r:m.tint.r, g:m.tint.g, b:m.tint.b};
+  m.tint.r = a.r; m.tint.g = a.g; m.tint.b = a.b;
+  scene3d.tween(ms, k=>{ m.tint.r = K.lerp(a.r,b.r,k); m.tint.g = K.lerp(a.g,b.g,k); m.tint.b = K.lerp(a.b,b.b,k); });
+}
+const CLR = 0xdfeaf0;
+const EXC = {
+  1:{title:'Получение углекислого газа и проверка горящей лучинкой', lead:'Положите в пробирку кусочки мела или мрамора, прилейте 2 мл разбавленной соляной кислоты и быстро закройте пробкой с газоотводной трубкой. Конец трубки опустите в стакан и проверьте наличие газа горящей лучинкой.',
+     recv:'beaker', recvLabel:'Стакан', phases:[{ms:7000, label:'🫧 Собрать газ в стакан', text:'в стакане собирается бесцветный газ, он тяжелее воздуха и заполняет стакан снизу'}], split:'splint'},
+  2:{title:'Углекислый газ и известковая вода', lead:'В пробирку налейте 2 мл известковой воды и пропустите через неё углекислый газ. Сначала раствор мутнеет, а при дальнейшем пропускании газа становится прозрачным.',
+     recv:'tube', recvLabel:'Пробирка с известковой водой (2 мл)', fill:CLR, lvl:1.1, names:['прозрачный (бесцветный)','мутный, молочно-белый','снова прозрачный'], phases:[
+       {ms:6000, to:0xfbfbf8, opa:0.98, label:'🫧 Пропустить CO₂', text:'раствор становится <b>мутным</b> — образуется нерастворимый карбонат кальция: Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O'},
+       {ms:7000, to:CLR, opa:0.55, label:'🫧 Продолжить пропускание CO₂', text:'раствор снова <b>прозрачный</b> — карбонат кальция превращается в растворимый гидрокарбонат: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂'}]},
+  3:{title:'Углекислый газ и гидроксид натрия с фенолфталеином', lead:'В пробирку налейте 2 мл раствора гидроксида натрия и несколько капель фенолфталеина (раствор станет малиновым). Пропустите через раствор углекислый газ.',
+     recv:'tube', recvLabel:'Пробирка с NaOH и фенолфталеином', fill:0xe0207a, lvl:1.1, names:['малиновый','бесцветный'], phases:[
+       {ms:7000, to:CLR, opa:0.55, label:'🫧 Пропустить CO₂', text:'малиновая окраска <b>исчезла</b> — щёлочь прореагировала с углекислым газом: 2NaOH + CO₂ → Na₂CO₃ + H₂O'}]},
+  4:{title:'Углекислый газ и лакмус в воде', lead:'Налейте в пробирку 3 мл дистиллированной воды, добавьте несколько капель лакмуса (фиолетовый цвет) и пропускайте углекислый газ до изменения окраски индикатора.',
+     recv:'tube', recvLabel:'Пробирка с водой и лакмусом (3 мл)', fill:0x7a4fa8, lvl:1.25, names:['фиолетовый','красный'], phases:[
+       {ms:7000, to:0xe02a22, opa:0.9, label:'🫧 Пропустить CO₂', text:'лакмус стал <b>красным</b> — в воде образуется угольная кислота: CO₂ + H₂O ⇄ H₂CO₃'}]}
+};
+function renderCarb(n){
+  const X = EXC[n], E = S['exp'+n];
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"Опыт "+n) + '<h2>'+X.title+'</h2><p class="lead">'+X.lead+'</p>';
+  const keys = ["rack","marble","acid","plug","recv"].concat(X.split ? ["splint"] : []);
+  const defs = {
+    rack:{label:"Штатив с пробиркой", svg:tubeSvg('none')},
+    marble:{label:"Мел или мрамор", svg:jarSvg('#e9e6e0')},
+    acid:{label:"HCl разб. (2 мл)", svg:dropperSvg('#e6f1f6')},
+    plug:{label:"Пробка с газоотводной трубкой", svg:'<svg viewBox="0 0 64 64"><rect x="10" y="40" width="20" height="14" rx="3" fill="#8a5a3a"/><path d="M20 40V14h30v30" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>'},
+    recv:{label:X.recvLabel, svg:X.recv==='beaker' ? EQUIP.find(e=>/Стакан/.test(e.name)).svg : tubeSvg('#'+('000000'+(X.fill||CLR).toString(16)).slice(-6))},
+    splint:{label:"Горящая лучинка", svg:'<svg viewBox="0 0 64 64"><rect x="29" y="22" width="5" height="34" fill="#c89a5a"/><path d="M31.5 4c6 6 7 10 0 14-7-4-6-8 0-14z" fill="#ff9a2e"/></svg>'}
+  };
+  const ui = expUI(p, n, keys, defs, true);
+  const dz = ui.dz, wb = ui.wb, obs = ui.obs, setHint = ui.setHint, markUsed = ui.markUsed, btns = ui.btns;
+  setHint("Начните со штатива с пробиркой.");
+  const scene3d = Lab3D.createScene(dz, {radius:8.4, fitW:7.5, targetY:2.1, azimuth:0.15, polar:1.25});
+  if(!scene3d){ webglFallback(dz, p, "exp"+n, n<4 ? "К опыту "+(n+1)+" →" : "К таблицам анализа →"); return; }
+  dz.appendChild(el('<div class="stage3d-hint">🖱️ Вращайте сцену мышью или пальцем</div>'));
+  const AX = -2.4, RX = 1.2, LV = 1.0;
+  let B = null, T = null, busy = false, flow = 0, gasK = 0, plugG = null, RB = null, RT = null, bk = null, gasCol = null, splint = null, sflame = null, sK = 0;
+  const bubs = [], rbubs = [], grans = [];
+  let lab = null, labTxt = null, labDot = null, pk = 0;
+  if(X.names){ lab = el('<div class="liqlab" style="display:none;"><i></i><span></span></div>'); dz.appendChild(lab); labDot = lab.querySelector('i'); labTxt = lab.querySelector('span'); }
+  const PATH = [[AX,3.08,0],[AX,3.7,0],[RX,3.7,0],[RX, X.recv==='beaker' ? 0.7 : 0.9,0]];
+  function build(an){
+    B = buildTubes(scene3d, 1, an); T = B.tubes[0]; B.holder.position.x = AX; T.liq.material.tint.set(CLR);
+    for(let i=0;i<40;i++){ const m = K.mesh(L3.Sphere(0.035+Math.random()*0.03,8,6), new K.Mat({color:0xeef8ff, opacity:0.6, spec:0.9, shine:60, cull:false})); m.visible = false; T.t.add(m);
+      bubs.push({m:m, y:0.12+Math.random()*0.5, a:Math.random()*6.28, r:Math.random()*0.12, sp:0.5+Math.random()*0.8}); }
+    [[-0.07,0],[0.06,0.07],[0.0,-0.08]].forEach(o=>{ const g = K.mesh(L3.Sphere(0.1,8,6), new K.Mat({color:0xe9e6e0, spec:0.3, shine:12})); g.scale.set(1,0.8,0.9); g.position.set(o[0],0.12,o[1]); g.visible = false; T.t.add(g); grans.push(g); });
+  }
+  function buildPlug(an){
+    plugG = new L3.Group(); scene3d.root.add(plugG);
+    const st = K.mesh(L3.Cylinder(0.3,0.24,0.42,16), new K.Mat({color:0x8a5a3a, spec:0.2, shine:10})); st.position.set(AX, 3.0, 0); plugG.add(st);
+    const gm = new K.Mat({color:0xe9f3f3, opacity:0.75, spec:0.8, shine:40, cull:false});
+    for(let i=0;i<PATH.length-1;i++){ const s = K.mesh(L3.Cylinder(1,1,1,8), gm, [0,4]); K.seg(s, PATH[i], PATH[i+1], 0.06); plugG.add(s); }
+    if(an){ plugG.position.y = 1.6; scene3d.tween(500, k=>{ plugG.position.y = 1.6*Math.pow(1-ease(k),2); }); }
+  }
+  function buildRecv(an){
+    if(X.recv==='beaker'){
+      bk = K.beaker(); bk.position.set(RX,0,0); scene3d.root.add(bk);
+      gasCol = K.mesh(L3.Cylinder(0.8,0.8,1,20), new K.Mat({color:0x9fc4e6, opacity:0.0, cull:false}), [0,4]); gasCol.visible = false; bk.add(gasCol);
+      if(an){ bk.position.y = 2.4; scene3d.tween(500, k=>{ bk.position.y = 2.4*Math.pow(1-ease(k),2); }); }
+    } else {
+      RB = buildTubes(scene3d, 1, an); RT = RB.tubes[0]; RB.holder.position.x = RX; RT.liq.material.tint.set(X.fill);
+      K.setLevel(RT.liq, RT.t, X.lvl); RT.lvl = X.lvl; RT.liq.material.opacity = 0.62;
+      for(let i=0;i<26;i++){ const m = K.mesh(L3.Sphere(0.03+Math.random()*0.03,8,6), new K.Mat({color:0xeef8ff, opacity:0.6, spec:0.9, shine:60, cull:false})); m.visible = false; RT.t.add(m);
+        rbubs.push({m:m, y:0.2+Math.random()*0.4, a:Math.random()*6.28, sp:0.6+Math.random()*0.8}); }
+    }
+  }
+  function buildSplint(){
+    splint = new L3.Group(); scene3d.root.add(splint);
+    const st = K.mesh(L3.Box(0.05,1.6,0.05), new K.Mat({color:0xc89a5a})); st.position.y = 0.8; splint.add(st);
+    sflame = new L3.Sprite('flame', 0.6); sflame.position.y = 1.85; sflame.amount = 1; splint.add(sflame);
+    splint.position.set(RX+1.6, 3.4, 0); sK = 1;
+  }
+  const levelTop = ()=> RT ? (RT.t.userData.baseY + RT.lvl) : 0;
+  scene3d.addUpdater(function(t, dt){
+    const ts = t/1000;
+    if(T){ bubs.forEach(b=>{ const on = flow > 0.05; b.m.visible = on; if(on){ b.y += b.sp*dt*(0.8+1.4*flow); if(b.y > T.t.userData.baseY+T.lvl-0.03){ b.y = 0.2; b.a = Math.random()*6.28; b.r = Math.random()*0.12; } b.m.position.set(Math.cos(b.a+ts*0.7)*b.r, b.y, Math.sin(b.a+ts*0.7)*b.r); } }); }
+    if(RT){ const top = levelTop(); rbubs.forEach(b=>{ const on = flow > 0.05; b.m.visible = on; if(on){ b.y += b.sp*dt*(0.8+flow); if(b.y > top-0.03){ b.y = 0.22; b.a = Math.random()*6.28; } b.m.position.set(0.04+Math.cos(b.a+ts)*0.08, b.y, Math.sin(b.a+ts)*0.08); } }); }
+    if(gasCol){ const h = Math.max(0.01, 1.5*gasK); gasCol.visible = gasK > 0.01; gasCol.geometry = L3.Cylinder(0.8,0.8,h,20); gasCol.position.y = 0.06 + h/2; gasCol.material.opacity = 0.4*Math.min(1,gasK*3); }
+    if(lab && RT){ lab.style.display = 'flex'; const m = RT.liq.material.tint; labDot.style.background = 'rgb('+(m.r|0)+','+(m.g|0)+','+(m.b|0)+')'; const ph = E.phase||0; labTxt.innerHTML = 'Раствор: <b>'+(busy && ph < X.names.length-1 ? X.names[ph]+' → '+X.names[ph+1] : X.names[Math.min(ph, X.names.length-1)])+'</b>'; } else if(lab) lab.style.display = 'none';
+    if(sflame){ sflame.visible = sK > 0.02; sflame.amount = sK*(0.9+0.1*Math.sin(ts*18)); }
+  });
+  function restore(){
+    if(!E.rack) return; build(false); markUsed('rack');
+    if(E.marble){ markUsed('marble'); grans.forEach(g=>g.visible = true); }
+    if(E.acid){ markUsed('acid'); T.lvl = LV; K.setLevel(T.liq,T.t,LV); }
+    if(E.plug){ buildPlug(false); markUsed('plug'); }
+    if(E.recv){ buildRecv(false); markUsed('recv'); }
+    if(E.phase >= 1 && X.recv==='beaker'){ gasK = 1; }
+    if(E.phase >= 1 && X.recv==='tube'){ const ph = X.phases[Math.min(E.phase,X.phases.length)-1]; RT.liq.material.tint.set(ph.to); RT.liq.material.opacity = ph.opa; }
+    if(E.splint){ markUsed('splint'); }
+  }
+  restore();
+  function renderButtons(){
+    btns.innerHTML = "";
+    if(!(E.recv && E.plug && E.acid)) return;
+    const ph = E.phase||0; if(ph >= X.phases.length) return;
+    const P = X.phases[ph];
+    const b = el('<button class="btn">'+P.label+'</button>'); b.disabled = busy;
+    b.addEventListener('click', ()=>{
+      if(busy) return; busy = true; renderButtons(); setHint("Газ выделяется и поступает по трубке…");
+      const sd = setInterval(playSizzlePulse, 250);
+      if(X.recv==='tube') tintTo(RT, P.to, P.ms*0.8, scene3d);
+      scene3d.tween(P.ms, k=>{ flow = k<0.93 ? Math.min(1,k*5) : 0; if(X.recv==='tube'){ RT.liq.material.opacity = K.lerp(ph===0?0.62:RT.liq.material.opacity, P.opa, 0.02+0.0); } else gasK = clamp01(k*1.05); }, ()=>{
+        clearInterval(sd); flow = 0; busy = false; E.phase = ph+1; if(X.recv==='tube') RT.liq.material.opacity = P.opa; saveState();
+        obs.innerHTML = "<strong>Наблюдение:</strong> "+P.text+".";
+        const last = E.phase >= X.phases.length;
+        if(!X.split && last){ E.done = true; setHint("Опыт завершён — можно переходить дальше."); } else if(X.split){ setHint("Опустите в стакан горящую лучинку."); } else setHint("Продолжайте пропускать газ.");
+        saveState(); renderButtons(); updateNext(); });
+    });
+    btns.appendChild(b);
+  }
+  renderButtons();
+  function handleDrop(key){
+    if(busy){ playError(); setHint("Подождите, пока закончится действие…"); return; }
+    if(key==='rack'){ if(E.rack){ playError(); return; } build(true); E.rack = true; markUsed('rack'); playClick(); obs.innerHTML = "<strong>Наблюдение:</strong> в штативе стоит чистая пробирка."; setHint("Положите кусочки мела или мрамора."); }
+    else if(key==='marble'){ if(!E.rack){ playError(); setHint("Сначала поставьте пробирку!"); return; } if(E.marble){ playError(); return; }
+      busy = true; E.marble = true; markUsed('marble'); saveState(); setHint("Кусочки мрамора опускаются в пробирку…");
+      pourJarInto(scene3d, T, 0xe9e6e0, 2000, (s)=>{ grans.forEach((g,i)=>{ const st = 0.6+i*0.25, e = clamp01((s-st)/0.5); g.visible = e>0; g.position.y = K.lerp(2.9, 0.12, e*e); }); }, ()=>{ busy = false; obs.innerHTML = "<strong>Наблюдение:</strong> на дне пробирки лежат белые кусочки мрамора."; setHint("Прилейте 2 мл соляной кислоты."); }); }
+    else if(key==='acid'){ if(!E.marble){ playError(); setHint("Сначала положите мрамор."); return; } if(E.acid){ playError(); return; }
+      busy = true; E.acid = true; markUsed('acid'); saveState(); setHint("Наливаем 2 мл разбавленной соляной кислоты…");
+      pipetteInto(scene3d, B, T, 0xcfe6ef, 0xe6f1f6, 0, LV, 2600, null, ()=>{ busy = false; flow = 0.0; obs.innerHTML = "<strong>Наблюдение:</strong> кислота налита. Закройте пробирку пробкой с газоотводной трубкой."; setHint("Закройте пробирку пробкой с трубкой."); }); }
+    else if(key==='plug'){ if(!E.acid){ playError(); setHint("Сначала прилейте кислоту."); return; } if(E.plug){ playError(); return; }
+      buildPlug(true); E.plug = true; markUsed('plug'); playClick(); obs.innerHTML = "<strong>Наблюдение:</strong> пробирка закрыта пробкой, конец газоотводной трубки направлен к приёмнику."; setHint("Поставьте приёмник: "+X.recvLabel.toLowerCase()+"."); }
+    else if(key==='recv'){ if(!E.plug){ playError(); setHint("Сначала закройте пробирку пробкой."); return; } if(E.recv){ playError(); return; }
+      buildRecv(true); E.recv = true; markUsed('recv'); playClick(); obs.innerHTML = "<strong>Наблюдение:</strong> приёмник установлен, конец трубки опущен "+(X.recv==='beaker' ? "в стакан." : "в раствор."); setHint("Нажмите кнопку «"+X.phases[0].label.replace(/^\S+\s/,'')+"»."); }
+    else if(key==='splint'){ if(!(E.phase>=1)){ playError(); setHint("Сначала соберите газ в стакан."); return; } if(E.splint){ playError(); return; }
+      busy = true; E.splint = true; markUsed('splint'); saveState(); buildSplint(); playClick(); setHint("Лучинку опускаем в стакан…");
+      scene3d.tween(3800, k=>{ const dn = k<0.7 ? ease(k/0.7) : 1; splint.position.set(K.lerp(RX+1.6,RX,ease(clamp01(k/0.35))), K.lerp(3.4, 1.0, dn), 0);
+        if(k>0.55) sK = 1-clamp01((k-0.55)/0.2); }, ()=>{ sK = 0; busy = false; E.done = true; saveState(); playSuccess();
+        obs.innerHTML = "<strong>Наблюдение:</strong> горящая лучинка в стакане с газом <b>гаснет</b>. Углекислый газ не поддерживает горение и тяжелее воздуха. Реакция: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑.";
+        setHint("Опыт завершён — можно переходить дальше."); updateNext(); }); }
+    saveState(); renderButtons(); updateNext();
+  }
+  wireWorkbench(wb, dz, handleDrop);
+  const navSlot = document.createElement('div'); p.appendChild(navSlot);
+  function updateNext(){ navSlot.innerHTML = ""; navSlot.appendChild(navButtons(null, E.done && !busy, ()=>markComplete("exp"+n), n<4 ? "К опыту "+(n+1)+" →" : "К таблицам анализа →")); }
+  updateNext();
+}
+function renderExp1(){ renderCarb(1); } function renderExp2(){ renderCarb(2); } function renderExp3(){ renderCarb(3); } function renderExp4(){ renderCarb(4); }
+
+const QUESTIONS = ["Что наблюдаете? Поясните.", "Напишите словесные уравнения реакций.", "Почему изменяется цвет лакмуса?"];
+const T1_ROWS = [["1", "CaCO₃ + HCl, лучинка"], ["2", "CO₂ + известковая вода"], ["3", "CO₂ + NaOH + фенолфталеин"], ["4", "CO₂ + H₂O + лакмус"]], T1_HEAD = ["Опыт", "Ход работы", "Наблюдения", "Вывод, уравнение"], T1_IN = 2;
+function table1Html(){
+  let body = '';
+  T1_ROWS.forEach((r,i)=>{ body += '<tr>'+r.map(x=>'<td>'+x+'</td>').join('');
+    for(let k=0;k<T1_IN;k++) body += '<td><input type="text" data-t1="'+(i*T1_IN+k)+'" placeholder="'+(T1_PH[k]||'')+'"></td>'; body += '</tr>'; });
+  return '<div class="table-scroll"><table class="data"><thead><tr>'+T1_HEAD.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+const T1_PH = ["Что вы наблюдали?", "Вывод / уравнение"];
+function table1Lines(){ const out = []; T1_ROWS.forEach((r,i)=>{ let s = r.join(' | ')+':'; for(let k=0;k<T1_IN;k++) s += '  ['+T1_HEAD[r.length+k]+'] '+(S.table1[i*T1_IN+k]||'—'); out.push(s); }); return out; }
+
+function renderTables(){
+  const p = el('<div class="panel"></div>');
+  let qbody = '';
+  QUESTIONS.forEach((q,i)=>{ qbody += '<tr><td>'+(i+1)+'. '+q+'</td><td><input type="text" data-t2="'+i+'" placeholder="Ваш ответ"></td></tr>'; });
+  p.innerHTML = kicker(S.current,"Закрепление материала") + '<h2>Таблицы для анализа</h2>'+
+    '<p class="lead">Заполните таблицы по результатам ваших опытов. Данные сохраняются автоматически.</p>'+
+    '<h3 style="margin-top:1.2em;">Таблица 1. '+"Результаты опытов"+'</h3>'+ table1Html() +
+    '<h3 style="margin-top:1.4em;">Таблица 2. Ответы на вопросы</h3>'+
+    '<div class="table-scroll"><table class="data"><thead><tr><th style="width:52%">Вопрос</th><th>Ответ</th></tr></thead><tbody>'+qbody+'</tbody></table></div>';
+  p.querySelectorAll('input[data-t1]').forEach(inp=>{ const i = +inp.dataset.t1; inp.value = S.table1[i]||""; inp.addEventListener('input', e=>{ S.table1[i]=e.target.value; saveState(); }); });
+  p.querySelectorAll('input[data-t2]').forEach(inp=>{ const i = +inp.dataset.t2; inp.value = S.table2[i]||""; inp.addEventListener('input', e=>{ S.table2[i]=e.target.value; saveState(); }); });
+  p.appendChild(navButtons(null, true, ()=>markComplete("tables"), "К выводу →"));
+  document.getElementById('stage').appendChild(p);
+}
+function renderConclusion(){
+  const p = el('<div class="panel"></div>');
+  p.innerHTML = kicker(S.current,"Итог работы") + '<h2>Вывод</h2>'+
+    '<div class="callout"><b>Ваша гипотеза была:</b> '+(S.hypothesis? escapeHtml(S.hypothesis) : "(гипотеза не была указана)")+'</div>'+
+    '<p class="lead">'+"Подтвердилась ли гипотеза? Опишите результаты четырёх опытов и запишите уравнения реакций словами."+'</p>'+
+    '<label class="field-label" for="concInput">Вывод по работе</label>'+
+    '<textarea id="concInput" rows="5" placeholder='+"\"Например: мрамор + кислота → хлорид кальция + вода + углекислый газ; известковая вода мутнеет; щёлочь обесцвечивает фенолфталеин; лакмус краснеет…\""+'></textarea>'+
+    '<div class="hero-actions" style="margin-top:1em;"><button class="btn primary" id="downloadReport">⬇️ Скачать протокол работы (.txt)</button></div>'+
+    '<div class="callout" id="finalMsg" style="display:none; margin-top:1em;">Отлично! Практическая работа завершена. Можно вернуться к любому этапу через меню слева.</div>';
+  const ta = p.querySelector('#concInput'); ta.value = S.conclusion;
+  ta.addEventListener('input', e=>{ S.conclusion = e.target.value; saveState(); updateNext(); });
+  p.querySelector('#downloadReport').addEventListener('click', downloadReport);
+  const navSlot = document.createElement('div'); p.appendChild(navSlot);
+  function updateNext(){
+    navSlot.innerHTML="";
+    const ok = S.conclusion.trim().length >= 8;
+    if(ok){ markComplete("conclusion", true); p.querySelector('#finalMsg').style.display='block'; renderProgress(); }
+    const btn = document.createElement('div'); btn.className="step-nav-btns";
+    const prev = document.createElement('button'); prev.className="btn ghost"; prev.textContent="← Назад"; prev.addEventListener('click', ()=>goTo(S.current-1));
+    btn.appendChild(prev); navSlot.appendChild(btn);
+  }
+  updateNext();
+  document.getElementById('stage').appendChild(p);
+}
+function escapeHtml(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function downloadReport(){
+  const lines = [];
+  lines.push("ЛАБОРАТОРНЫЙ ОПЫТ №3"); lines.push("Взаимодействие карбонатов с разбавленными кислотами"); lines.push("");
+  lines.push("Гипотеза:"); lines.push(S.hypothesis || "(не указана)"); lines.push("");
+  lines.push("Таблица 1. "+"Результаты опытов"+":"); table1Lines().forEach(l=>lines.push(l)); lines.push("");
+  lines.push("Таблица 2. Ответы на вопросы:");
+  QUESTIONS.forEach((q,i)=>{ lines.push((i+1)+". "+q); lines.push("   Ответ: "+(S.table2[i]||"—")); });
+  lines.push(""); lines.push("Вывод:"); lines.push(S.conclusion || "(не указан)");
+  const blob = new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = "laboratornyj_opyt_3_otchet.txt";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 4000); playSuccess();
+}
+/* ============ theme toggle ============ */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.theme==="auto" ? "" : S.theme);
+}
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  S.theme = S.theme==="dark" ? "light" : (S.theme==="light" ? "auto" : "dark");
+  applyTheme(); saveState();
+});
+
+/* ============ init ============ */
+document.getElementById('startBtn').addEventListener('click', ()=>{ goTo(S.current); });
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm("Сбросить весь прогресс лабораторной работы?")){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    location.reload();
+  }
+});
+
+applyTheme();
+renderRail();
+renderProgress();
+renderStage();
+
+})();
+</script>
+</body>
+</html>
